@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RK Gaming Store | Recargas Gamer</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #131824;
+      --card-2: #1a2132;
+      --accent: #f5b700;
+      --accent-2: #ff6b00;
+      --text: #f4f6fb;
+      --muted: #9aa4b8;
+      --ok: #22c55e;
+      --err: #ef4444;
+      --border: rgba(255,255,255,0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 48px; }
+    header {
+      background: linear-gradient(135deg, #161b29 0%, #0d1018 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 16px;
+      text-align: center;
+    }
+    .brand { font-size: 1.6rem; font-weight: 800; color: var(--accent); letter-spacing: 0.5px; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 10px; padding: 5px 12px; border-radius: 999px;
+      background: rgba(255,255,255,0.06); font-size: 0.8rem; color: var(--muted);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .dot.ok { background: var(--ok); }
+    .dot.err { background: var(--err); }
+    .container { max-width: 780px; margin: 18px auto; padding: 0 14px; display: grid; gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px;
+    }
+    h2 { font-size: 1.1rem; margin-bottom: 12px; color: var(--accent); }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      padding: 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--text); font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #111; border-color: var(--accent); }
+    .grid-pkgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .pkg {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; cursor: pointer; transition: 0.15s;
+    }
+    .pkg:hover { border-color: var(--accent); }
+    .pkg.selected { border: 2px solid var(--accent); background: #232b40; }
+    .pkg-name { font-weight: 700; font-size: 0.95rem; }
+    .pkg-price { color: var(--accent); font-weight: 800; font-size: 1.05rem; margin-top: 6px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 10px; margin-bottom: 4px; }
+    input, select {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-size: 0.95rem;
+    }
+    .btn {
+      width: 100%; margin-top: 14px; padding: 12px 14px; border: none; border-radius: 11px;
+      font-weight: 800; font-size: 0.95rem; cursor: pointer;
+    }
+    .btn-primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #111; }
+    .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); margin-top: 8px; }
+    .pay-list { display: grid; gap: 8px; font-size: 0.9rem; }
+    .pay-item { background: var(--card-2); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); }
+    .pay-item strong { color: var(--accent); }
+    .msg { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 0.88rem; display: none; }
+    .msg.show { display: block; }
+    .msg.ok { background: rgba(34,197,94,0.14); border: 1px solid rgba(34,197,94,0.4); color: #bbf7d0; }
+    .msg.err { background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.4); color: #fecaca; }
+    .wa-float {
+      display: block; text-align: center; text-decoration: none;
+      background: #16a34a; color: #fff; font-weight: 800;
+      padding: 12px; border-radius: 12px; margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">RK GAMING STORE</div>
+    <div class="sub">Recargas rápidas y seguras • Free Fire & Blood Strike</div>
+    <div class="status-pill">
+      <span id="srvDot" class="dot"></span>
+      <span id="srvText">Conectando con servidor...</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>1. Elige tu juego y paquete</h2>
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabFF" onclick="setGame('Free Fire')">Free Fire</button>
+        <button type="button" class="tab-btn" id="tabBS" onclick="setGame('Blood Strike')">Blood Strike</button>
+      </div>
+      <div id="pkgGrid" class="grid-pkgs"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Datos del jugador y pedido</h2>
+      <label for="playerId">ID de jugador</label>
+      <input type="text" id="playerId" placeholder="Ej: 123456789" />
+
+      <label for="zoneId">Zona / Server (opcional)</label>
+      <input type="text" id="zoneId" placeholder="Ej: Global / LATAM" />
+
+      <label for="payMethod">Medio de pago</label>
+      <select id="payMethod">
+        <option value="Yape / Plin">Yape / Plin (926094610)</option>
+        <option value="BCP">BCP (4557 8818 4619 2310)</option>
+        <option value="CCI">CCI (00231812127598409249)</option>
+        <option value="Binance Pay">Binance Pay (1295805659)</option>
+      </select>
+
+      <label for="voucherRef">Código de operación / nota del comprobante</label>
+      <input type="text" id="voucherRef" placeholder="Ej: Op 004812 o nombre en Yape" />
+
+      <button type="button" class="btn btn-secondary" onclick="validatePlayer()">Validar ID de jugador</button>
+      <button type="button" class="btn btn-primary" onclick="sendOrder()">Registrar pedido</button>
+
+      <div id="feedback" class="msg"></div>
+      <a id="waLink" class="wa-float" target="_blank" rel="noopener">Enviar comprobante por WhatsApp</a>
+    </section>
+
+    <section class="card">
+      <h2>3. Medios de pago oficiales</h2>
+      <div class="pay-list">
+        <div class="pay-item"><strong>Yape / Plin:</strong> 926094610 — Royner Marrufo</div>
+        <div class="pay-item"><strong>BCP:</strong> 4557 8818 4619 2310 — Royner Marrufo</div>
+        <div class="pay-item"><strong>CCI:</strong> 00231812127598409249</div>
+        <div class="pay-item"><strong>Binance Pay:</strong> ID 1295805659 — RK Gaming Store</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = "https://rk-gaming-store-backend-1.onrender.com";
+    const WA_NUMBER = "51926094610";
+
+    const PACKAGES = {
+      "Free Fire": [
+        { name: "100+10 Diamantes", price: 3.00 },
+        { name: "310+31 Diamantes", price: 9.00 },
+        { name: "520+52 Diamantes", price: 13.90 },
+        { name: "1060+106 Diamantes", price: 26.00 },
+        { name: "2180+218 Diamantes", price: 49.90 },
+        { name: "5600+560 Diamantes", price: 125.90 },
+        { name: "Pase Booyah", price: 4.90 }
+      ],
+      "Blood Strike": [
+        { name: "100 Oros", price: 2.80 },
+        { name: "300 Oros", price: 8.90 },
+        { name: "500 Oros", price: 15.00 },
+        { name: "1000 Oros", price: 29.00 },
+        { name: "2260 Oros", price: 54.50 },
+        { name: "5800 Oros", price: 134.00 }
+      ]
+    };
+
+    let currentGame = "Free Fire";
+    let selectedPkg = PACKAGES["Free Fire"][0];
+
+    function setGame(game) {
+      currentGame = game;
+      selectedPkg = PACKAGES[game][0];
+      document.getElementById("tabFF").classList.toggle("active", game === "Free Fire");
+      document.getElementById("tabBS").classList.toggle("active", game === "Blood Strike");
+      renderPackages();
+    }
+
+    function renderPackages() {
+      const grid = document.getElementById("pkgGrid");
+      grid.innerHTML = "";
+      PACKAGES[currentGame].forEach((pkg) => {
+        const div = document.createElement("div");
+        div.className = "pkg" + (selectedPkg.name === pkg.name ? " selected" : "");
+        div.innerHTML = `<div class="pkg-name">${pkg.name}</div><div class="pkg-price">S/ ${pkg.price.toFixed(2)}</div>`;
+        div.onclick = () => {
+          selectedPkg = pkg;
+          renderPackages();
+          updateWaLink();
+        };
+        grid.appendChild(div);
+      });
+      updateWaLink();
+    }
+
+    function showFeedback(text, type) {
+      const box = document.getElementById("feedback");
+      box.textContent = text;
+      box.className = "msg show " + type;
+    }
+
+    function updateWaLink() {
+      const pid = document.getElementById("playerId").value.trim() || "(sin ID)";
+      const method = document.getElementById("payMethod").value;
+      const ref = document.getElementById("voucherRef").value.trim();
+      const text = `Hola RK Gaming Store, quiero recargar:%0A• Juego: ${encodeURIComponent(currentGame)}%0A• Paquete: ${encodeURIComponent(selectedPkg.name)} (S/ ${selectedPkg.price.toFixed(2)})%0A• ID: ${encodeURIComponent(pid)}%0A• Pago: ${encodeURIComponent(method)}${ref ? "%0A• Ref: " + encodeURIComponent(ref) : ""}`;
+      document.getElementById("waLink").href = `https://wa.me/${WA_NUMBER}?text=${text}`;
+    }
+
+    async function checkHealth() {
+      const dot = document.getElementById("srvDot");
+      const txt = document.getElementById("srvText");
+      try {
+        const res = await fetch(`${API_BASE}/health`);
+        if (res.ok) {
+          dot.className = "dot ok";
+          txt.textContent = "Servidor en línea";
+        } else {
+          dot.className = "dot err";
+          txt.textContent = "Servidor respondió con aviso";
+        }
+      } catch (e) {
+        dot.className = "dot err";
+        txt.textContent = "Despertando servidor...";
+      }
+    }
+
+    async function validatePlayer() {
+      const playerId = document.getElementById("playerId").value.trim();
+      const zoneId = document.getElementById("zoneId").value.trim();
+      if (!playerId) return showFeedback("Ingresa primero el ID del jugador.", "err");
+      showFeedback("Consultando jugador...", "ok");
+      try {
+        const res = await fetch(`${API_BASE}/api/validate-player`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ game: currentGame, playerId, zoneId })
+        });
+        const data = await res.json();
+        if (!res.ok) return showFeedback(data.error || data.message || "No se pudo validar el ID.", "err");
+        const nick = data.nickname || data.playerName || data.name || "ID válido";
+        showFeedback(`Jugador verificado: ${nick}`, "ok");
+      } catch (e) {
+        showFeedback("Error al conectar con el servidor para validar ID.", "err");
+      }
+    }
+
+    async function sendOrder() {
+      const playerId = document.getElementById("playerId").value.trim();
+      const zoneId = document.getElementById("zoneId").value.trim();
+      const payMethod = document.getElementById("payMethod").value;
+      const voucherRef = document.getElementById("voucherRef").value.trim();
+      updateWaLink();
+
+      if (!playerId) return showFeedback("Ingresa el ID del jugador antes de continuar.", "err");
+      showFeedback("Enviando pedido al servidor...", "ok");
+
+      try {
+        const res = await fetch(`${API_BASE}/api/orders`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            game: currentGame,
+            packageName: selectedPkg.name,
+            price: selectedPkg.price,
+            playerId,
+            zoneId,
+            payMethod,
+            voucherRef
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          return showFeedback(data.error || data.message || "El servidor respondió con un aviso; también puedes enviar por WhatsApp.", "err");
+        }
+        showFeedback("Pedido registrado. Envía tu comprobante por WhatsApp para agilizar.", "ok");
+      } catch (e) {
+        showFeedback("No se pudo enviar al servidor; usa el botón de WhatsApp para completar tu pedido.", "err");
+      }
+    }
+
+    ["playerId", "payMethod", "voucherRef"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateWaLink);
+      document.getElementById(id).addEventListener("change", updateWaLink);
+    });
+
+    renderPackages();
+    checkHealth();
+  </script>
+</body>
+  </html>
+  
