@@ -530,28 +530,7 @@
       document.getElementById("headerCuentaText").textContent = pid ? `${nom} • ID: ${pid.slice(0, 12)}...` : "Sin cuenta vinculada";
     }
 
-    async function cargarCuenta() {
-      const pid = document.getElementById("perfilIdInput").value.trim();
-      if (!pid) { showAlert("cuentaAlert", "al-err", "Ingresa tu ID de perfil para cargar su saldo."); return; }
-      updateHeaderCuenta();
-      try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/perfiles?id=eq.${encodeURIComponent(pid)}&select=id,saldo`, {
-          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }
-        });
-        const data = await res.json();
-        if (Array.isArray(data) && data[0]) {
-          setSaldo(data[0].saldo);
-          localStorage.setItem("rk_perfil_id", pid);
-          showAlert("cuentaAlert", "al-ok", `Saldo cargado correctamente: S/ ${Number(data[0].saldo).toFixed(2)}`);
-        } else {
-          showAlert("cuentaAlert", "al-err", "No se encontró ese ID de perfil en Supabase.");
-        }
-      } catch (e) {
-        showAlert("cuentaAlert", "al-err", "Error de conexión al consultar Supabase.");
-      }
-    }
-
-    async function crearCuenta() {
+        async function crearCuenta() {
       const nom = document.getElementById("clienteNombreInput").value.trim() || "JugadorRK";
       let pid = document.getElementById("perfilIdInput").value.trim();
       if (!pid) {
@@ -568,22 +547,26 @@
             "Content-Type": "application/json",
             Prefer: "return=representation"
           },
-          body: JSON.stringify({ id: pid, saldo: 0 })
+          body: JSON.stringify({ id: pid, nombre: nom, saldo: 0 })
         });
         const data = await res.json();
         if (res.ok) {
-          const row = Array.isArray(data) && data[0] ? data[0] : { id: pid, saldo: 0 };
-          setSaldo(row.saldo);
+          const row = Array.isArray(data) && data[0] ? data[0] : { id: pid, nombre: nom, saldo: 0 };
+          setSaldo(row.saldo || 0);
           localStorage.setItem("rk_perfil_id", row.id);
           localStorage.setItem("rk_cliente_nombre", nom);
           showAlert("cuentaAlert", "al-ok", `Cuenta creada (${nom}). Guarda tu ID: ${row.id}`);
         } else {
-          showAlert("cuentaAlert", "al-err", "No se pudo registrar la cuenta en Supabase.");
+          const detalle = (data && (data.message || data.details || data.hint)) || "Revisa las columnas de la tabla perfiles.";
+          showAlert("cuentaAlert", "al-err", `No se pudo registrar: ${detalle}`);
         }
       } catch (e) {
         showAlert("cuentaAlert", "al-err", "Error al crear la cuenta.");
       }
-    }
+        }
+      
+
+      
 
     function selectGame(code) {
       const isBS = code === "BS";
