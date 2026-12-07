@@ -1017,7 +1017,7 @@
       document.getElementById("buyModal").classList.add("hidden");
     }
 
-    async function ejecutarCompra() {
+        async function ejecutarCompra() {
       if (creditoCentralUsd < selectedPkg.costUsd) {
         cerrarModalCompra();
         actualizarEstadoStockUI();
@@ -1028,18 +1028,35 @@
       const btn = document.getElementById("btnConfirmBuy");
       btn.disabled = true;
       const pid = document.getElementById("playerIdInput").value.trim();
-      const nuevoSaldo = Number((Number(currentUser.saldo) - selectedPkg.price).toFixed(2));
-      const nuevosDiamantes = Number(currentUser.diamantes || 0) + selectedPkg.diamonds;
 
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/perfiles?id=eq.${encodeURIComponent(currentUser.id)}`, {
-          method: "PATCH",
-          headers: sbHeaders,
-          body: JSON.stringify({ saldo: nuevoSaldo, diamantes: nuevosDiamantes })
+        const resp = await fetch("https://rk-gaming-store-backend-1.onrender.com/api/comprar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            perfil_id: currentUser.id,
+            juego: "Free Fire",
+            region: "LATAM",
+            paquete_nombre: selectedPkg.title,
+            monto_cobrado: Number(selectedPkg.price),
+            product_id: selectedPkg.product_id,
+            target_payload: {
+              player_id: pid
+            }
+          })
         });
-        if (!res.ok) throw new Error("No se pudo actualizar el saldo en Supabase");
 
-        creditoCentralUsd = Number(Math.max(0, creditoCentralUsd - selectedPkg.costUsd).toFixed(4));
+        const data = await resp.json();
+
+        if (!resp.ok || !data.ok) {
+          showAlert("buyAlert", "al-err", data.error || "No se pudo completar la recarga.");
+          return;
+        }
+
+        const nuevoSaldo = Number(data.nuevo_saldo);
+        const nuevosDiamantes = Number(currentUser.diamantes || 0) + Number(selectedPkg.diamonds || 0);
+
+        creditoCentralUsd = Number(Math.max(0, creditoCentralUsd - Number(selectedPkg.costUsd || 0)).toFixed(4));
         actualizarEstadoStockUI();
 
         currentUser.saldo = nuevoSaldo;
@@ -1049,7 +1066,7 @@
         localOrders.unshift({
           tipo: "Recarga Free Fire",
           detalle: `${selectedPkg.title} → ID ${pid} (${verifiedNick || "LATAM"})`,
-          monto: `- S/ ${selectedPkg.price.toFixed(2)}`,
+          monto: `- S/ ${Number(selectedPkg.price).toFixed(2)}`,
           estado: "Completada",
           fecha: new Date().toLocaleString()
         });
@@ -1062,6 +1079,8 @@
       } finally {
         btn.disabled = false;
       }
+                                      }
+                                      
     }
 
     async function renderTop3YProgreso() {
