@@ -674,13 +674,14 @@
 
     // Tus precios exactos en S/ y costos exactos en Central One (US$)
     const PAQUETES_FF = [
-      { id: "ff110", diamonds: 110, title: "110 Diamantes", bonus: "100 + 10% Bono", price: 3.15, costUsd: 0.6351, old: 4.00, badge: "" },
-      { id: "ff341", diamonds: 341, title: "341 Diamantes", bonus: "310 + 10% Bono", price: 9.45, costUsd: 1.8982, old: 11.50, badge: "POPULAR" },
-      { id: "ff572", diamonds: 572, title: "572 Diamantes", bonus: "520 + 10% Bono", price: 13.95, costUsd: 3.2013, old: 17.00, badge: "TOP" },
-      { id: "ff1166", diamonds: 1166, title: "1166 Diamantes", bonus: "1060 + 10% Bono", price: 26.00, costUsd: 5.9666, old: 32.00, badge: "" },
-      { id: "ff2398", diamonds: 2398, title: "2398 Diamantes", bonus: "2180 + 10% Bono", price: 49.95, costUsd: 11.8442, old: 60.00, badge: "" },
-      { id: "ff6160", diamonds: 6160, title: "6160 Diamantes", bonus: "5600 + 10% Bono", price: 126.98, costUsd: 30.0660, old: 150.00, badge: "PRO" }
-    ];
+  { id: "ff110",  diamonds: 110,  title: "110 Diamantes",  bonus: "100 + 10% Bono",  price: 3.15,   costUsd: 0.6323,  old: 4.00,   badge: "",        product_id: "e7d8be5d-de17-4731-a3a0-9c6554c5ca78" },
+  { id: "ff341",  diamonds: 341,  title: "341 Diamantes",  bonus: "310 + 10% Bono",  price: 9.45,   costUsd: 1.8969,  old: 11.50,  badge: "POPULAR", product_id: "bb0a8212-916e-4c9a-ad22-170fa9732734" },
+  { id: "ff572",  diamonds: 572,  title: "572 Diamantes",  bonus: "520 + 10% Bono",  price: 13.95,  costUsd: 3.2071,  old: 17.00,  badge: "TOP",     product_id: "0cbc02a5-2e65-41d3-899e-917abd1a2dd1" },
+  { id: "ff1166", diamonds: 1166, title: "1166 Diamantes", bonus: "1060 + 10% Bono", price: 26.00,  costUsd: 5.9571,  old: 32.00,  badge: "",        product_id: "afad588d-54f9-4227-9c0b-9889a9135370" },
+  { id: "ff2398", diamonds: 2398, title: "2398 Diamantes", bonus: "2180 + 10% Bono", price: 49.95,  costUsd: 11.8229, old: 60.00,  badge: "",        product_id: "72b92180-b858-41fc-8e9d-bc402c16db80" },
+  { id: "ff6160", diamonds: 6160, title: "6160 Diamantes", bonus: "5600 + 10% Bono", price: 126.98, costUsd: 30.0905, old: 150.00, badge: "PRO",     product_id: "e839259e-79e5-474e-b6e8-0c83f876ac6a" }
+];
+                                      
 
     const COSTO_MINIMO_USD = Math.min(...PAQUETES_FF.map(p => p.costUsd));
 
