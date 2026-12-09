@@ -703,9 +703,8 @@
       Prefer: "return=representation"
     };
 
-    function actualizarEstadoStockUI() {
+    function aplicarStockEnUI() {
       creditoCentralUsd = Math.max(0, Number(creditoCentralUsd || 0));
-      localStorage.setItem("rk_central_usd", String(creditoCentralUsd));
 
       const pill = document.getElementById("storeStatusPill");
       const statusText = document.getElementById("storeStatusText");
@@ -720,43 +719,87 @@
       const paquetesDisponibles = PAQUETES_FF.filter(p => creditoCentralUsd >= p.costUsd).length;
 
       if (!hayParaMinimo) {
-        pill.classList.add("off");
-        statusText.textContent = "Sin stock";
-        badge.textContent = "Agotado";
-        banner.classList.remove("hidden");
-        btnRecargar.disabled = true;
-        btnRecargar.textContent = "Recargas Apagadas (Sin Stock)";
+        if (pill) pill.classList.add("off");
+        if (statusText) statusText.textContent = "Sin stock";
+        if (badge) badge.textContent = "Agotado";
+        if (banner) banner.classList.remove("hidden");
+        if (btnRecargar) {
+          btnRecargar.disabled = true;
+          btnRecargar.textContent = "Recargas Apagadas (Sin Stock)";
+        }
       } else {
-        pill.classList.remove("off");
-        statusText.textContent = "En línea";
-        badge.textContent = `${paquetesDisponibles} paq. disp.`;
-        banner.classList.add("hidden");
+        if (pill) pill.classList.remove("off");
+        if (statusText) statusText.textContent = "En línea";
+        if (badge) badge.textContent = `${paquetesDisponibles} paq. disp.`;
+        if (banner) banner.classList.add("hidden");
         const pkgDisponible = creditoCentralUsd >= selectedPkg.costUsd;
-        btnRecargar.disabled = !pkgDisponible;
-        btnRecargar.textContent = pkgDisponible
-          ? "Recargar Ahora"
-          : `Sin stock para ${selectedPkg.title}`;
+        if (btnRecargar) {
+          btnRecargar.disabled = !pkgDisponible;
+          btnRecargar.textContent = pkgDisponible
+            ? "Recargar Ahora"
+            : `Sin stock para ${selectedPkg.title}`;
+        }
       }
       renderPackages();
     }
 
-    function guardarStockAdmin() {
-      const val = Number(document.getElementById("adminSetStockInput").value);
+    async function actualizarEstadoStockUI() {
+      try {
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/configuracion?id=eq.1&select=credito_central_one_usd`,
+          { headers: sbHeaders }
+        );
+        if (res.ok) {
+          const rows = await res.json();
+          if (Array.isArray(rows) && rows.length > 0 && rows[0].credito_central_one_usd !== null) {
+            creditoCentralUsd = Number(rows[0].credito_central_one_usd);
+          }
+        }
+      } catch (err) {
+        console.error("Error consultando stock en Supabase:", err);
+      }
+      aplicarStockEnUI();
+    }
+
+    async function guardarStockEnSupabase(nuevoMonto) {
+      const limpio = Number(Math.max(0, Number(nuevoMonto)).toFixed(4));
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/configuracion?id=eq.1`, {
+        method: "PATCH",
+        headers: sbHeaders,
+        body: JSON.stringify({ credito_central_one_usd: limpio })
+      });
+      if (!res.ok) {
+        throw new Error("No se pudo actualizar el stock en Supabase");
+      }
+      creditoCentralUsd = limpio;
+      aplicarStockEnUI();
+    }
+
+    async function guardarStockAdmin() {
+      const input = document.getElementById("adminSetStockInput");
+      const val = Number(input?.value);
       if (Number.isNaN(val) || val < 0) {
         alert("Ingresa un monto válido en US$ (0 o mayor).");
         return;
       }
-      creditoCentralUsd = Number(val.toFixed(4));
-      document.getElementById("adminSetStockInput").value = "";
-      actualizarEstadoStockUI();
-      alert(`✅ Crédito Central One actualizado a ${creditoCentralUsd.toFixed(4)} US$`);
+      try {
+        await guardarStockEnSupabase(val);
+        if (input) input.value = "";
+        alert(`✅ Crédito Central One actualizado a ${creditoCentralUsd.toFixed(4)} US$ para todos los clientes.`);
+      } catch (err) {
+        alert("⚠️ No se pudo guardar en Supabase. Revisa que RLS esté desactivado en configuracion.");
+      }
     }
 
-    function ponerStockCeroAdmin() {
-      creditoCentralUsd = 0;
-      actualizarEstadoStockUI();
-      alert("⛔ Crédito puesto en 0 US$. Las recargas de diamantes quedaron apagadas para los clientes.");
-    }
+    async function ponerStockCeroAdmin() {
+      try {
+        await guardarStockEnSupabase(0);
+        alert("⛔ Crédito puesto en 0 US$. Las recargas quedaron apagadas para todos los clientes.");
+      } catch (err) {
+        alert("⚠️ No se pudo poner en 0 en Supabase.");
+      }
+          }
+                                      
 
     function showAlert(id, cls, msg) {
       const el = document.getElementById(id);
