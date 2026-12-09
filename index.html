@@ -692,10 +692,8 @@
     let payMethod = "yape";
     let receiptBase64 = "";
     let adminUnlocked = false;
-    let creditoCentralUsd = (() => {
-      const saved = localStorage.getItem("rk_central_usd");
-      return saved !== null ? Math.max(0, Number(saved)) : CREDITO_INICIAL_CENTRAL_USD;
-    })();
+    let creditoCentralUsd = CREDITO_INICIAL_CENTRAL_USD;
+                                      
     let localOrders = JSON.parse(localStorage.getItem("rk_orders") || "[]");
 
     const sbHeaders = {
