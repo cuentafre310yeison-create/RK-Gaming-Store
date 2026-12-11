@@ -1200,7 +1200,7 @@
     function irPasoRecarga(step) {
       const monto = Number(document.getElementById("topupAmountInput").value || 0);
       if (step >= 2 && monto < 10) {
-        alert("El monto mínimo de recarga es S/ 10.00");
+        alert("El monto mínimo de recarga es S/ 5.00");
         return;
       }
       if (step === 3) {
