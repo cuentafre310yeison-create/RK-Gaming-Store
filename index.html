@@ -994,16 +994,22 @@
       showAlert("verifyAlert", "al-ok", `✅ Jugador verificado: <strong>${nick}</strong> (ID: ${id})`);
     }
 
-    async function verificarJugador() {
+        async function verificarJugador() {
       const pid = document.getElementById("playerIdInput").value.trim();
       if (!pid || pid.length < 5) {
         showAlert("verifyAlert", "al-err", "Ingresa un ID de Free Fire válido.");
         return;
       }
-      showAlert("verifyAlert", "al-warn", "Consultando ID en servidor LATAM...");
+
+      const recentGuardados = JSON.parse(localStorage.getItem("rk_recent_ids") || "[]");
+      const previo = recentGuardados.find(x => x.id === pid);
+
+      showAlert("verifyAlert", "al-warn", "Consultando nombre del jugador en LATAM...");
+
       try {
         const res = await fetch(`${API_BASE_URL}/api/verify-player?playerId=${encodeURIComponent(pid)}`);
         const data = await res.json();
+
         const nickReal =
           data?.nickname ||
           data?.nick ||
@@ -1013,21 +1019,32 @@
           data?.data?.nick ||
           data?.data?.name ||
           "";
+
         if (!res.ok || !nickReal) {
-          throw new Error(data?.message || data?.error || "Sin respuesta del servidor");
+          throw new Error("Sin nombre desde API");
         }
+
         verifiedNick = String(nickReal).trim();
         showAlert("verifyAlert", "al-ok", `✅ Jugador verificado: <strong>${verifiedNick}</strong> (LATAM)`);
       } catch (err) {
-        verifiedNick = `LATAM_${pid.slice(-4)}`;
-        showAlert("verifyAlert", "al-warn", `⚠️ ID listo: <strong>${verifiedNick}</strong> (Verifica en Render si el servidor estaba dormido: ${err.message})`);
+        const nickPrevioLimpio = previo?.nick && !String(previo.nick).startsWith("LATAM_")
+          ? String(previo.nick).trim()
+          : "";
+
+        if (nickPrevioLimpio) {
+          verifiedNick = nickPrevioLimpio;
+          showAlert("verifyAlert", "al-ok", `✅ Jugador: <strong>${verifiedNick}</strong> (LATAM)`);
+        } else {
+          verifiedNick = `Jugador #${pid.slice(-4)}`;
+          showAlert("verifyAlert", "al-warn", `⚠️ ID listo: <strong>${verifiedNick}</strong> (Servidor despertando, puedes continuar o reintentar en unos segundos).`);
+        }
       }
 
       const recent = JSON.parse(localStorage.getItem("rk_recent_ids") || "[]").filter(x => x.id !== pid);
       recent.unshift({ id: pid, nick: verifiedNick });
       localStorage.setItem("rk_recent_ids", JSON.stringify(recent.slice(0, 4)));
       renderRecentIds();
-    }
+        }
                                           function abrirConfirmacionCompra() {
       if (creditoCentralUsd < COSTO_MINIMO_USD || creditoCentralUsd < selectedPkg.costUsd) {
         showAlert("buyAlert", "al-err", "⛔ No hay stock disponible en Central One para este paquete. Las recargas están apagadas temporalmente.");
