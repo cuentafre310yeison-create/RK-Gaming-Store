@@ -995,47 +995,52 @@
     }
 
         async function verificarJugador() {
-      const pid = document.getElementById("playerIdInput").value.trim();
-      if (!pid || pid.length < 5) {
-        showAlert("verifyAlert", "al-err", "Ingresa un ID de Free Fire válido.");
-        return;
-      }
+  const pid = document.getElementById("playerIdInput").value.trim();
+  if (!pid || pid.length < 5) {
+    showAlert("verifyAlert", "al-err", "Ingresa un ID de Free Fire válido.");
+    return;
+  }
 
-      const recentGuardados = JSON.parse(localStorage.getItem("rk_recent_ids") || "[]");
-      const previo = recentGuardados.find(x => x.id === pid);
+  const recentGuardados = JSON.parse(localStorage.getItem("rk_recent_ids") || "[]");
+  const previo = recentGuardados.find(x => x.id === pid);
 
-      showAlert("verifyAlert", "al-warn", "Consultando nombre del jugador en LATAM...");
+  showAlert("verifyAlert", "al-warn", "Consultando nombre del jugador en LATAM...");
 
-      try {
-        const res = await fetch(`${API_BASE_URL}/api/verify-player?playerId=${encodeURIComponent(pid)}`);
-        const data = await res.json();
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/verificar-ff?id=${encodeURIComponent(pid)}`);
+    const data = await res.json();
 
-        const nickReal =
-          data?.nickname ||
-          data?.nick ||
-          data?.name ||
-          data?.playerName ||
-          data?.data?.nickname ||
-          data?.data?.nick ||
-          data?.data?.name ||
-          "";
+    const nickReal =
+      data?.nickname ||
+      data?.nick ||
+      data?.name ||
+      data?.playerName ||
+      data?.data?.nickname ||
+      data?.data?.nick ||
+      data?.data?.name ||
+      "";
 
-        if (!res.ok || !nickReal) {
-          throw new Error("Sin nombre desde API");
+    if (!res.ok || !data?.ok || !nickReal) {
+      throw new Error("Sin nombre desde API");
+    }
+
+    verifiedNick = String(nickReal).trim();
+    window.ffNickVerificado = verifiedNick;
+    showAlert("verifyAlert", "al-ok", `✅ Jugador verificado: <strong>${verifiedNick}</strong> (LATAM)`);
+  } catch (err) {
+    const nickPrevioLimpio = previo?.nick && !String(previo.nick).startsWith("LATAM_")
+      ? String(previo.nick).trim()
+      : "";
+
+    if (nickPrevioLimpio) {
+      verifiedNick = nickPrevioLimpio;
+      showAlert("verifyAlert", "al-ok", `✅ Jugador: <strong>${verifiedNick}</strong> (LATAM)`);
+    } else {
+      verifiedNick = `Jugador #${pid.slice(-4)}`;
+      showAlert("verifyAlert", "al-warn", `⚠️ ID listo (${pid}); no se pudo leer el nick ahora.`);
+    }
+  }
         }
-
-        verifiedNick = String(nickReal).trim();
-        showAlert("verifyAlert", "al-ok", `✅ Jugador verificado: <strong>${verifiedNick}</strong> (LATAM)`);
-      } catch (err) {
-        const nickPrevioLimpio = previo?.nick && !String(previo.nick).startsWith("LATAM_")
-          ? String(previo.nick).trim()
-          : "";
-
-        if (nickPrevioLimpio) {
-          verifiedNick = nickPrevioLimpio;
-          showAlert("verifyAlert", "al-ok", `✅ Jugador: <strong>${verifiedNick}</strong> (LATAM)`);
-        } else {
-          verifiedNick = `Jugador #${pid.slice(-4)}`;
           showAlert("verifyAlert", "al-warn", `⚠️ ID listo: <strong>${verifiedNick}</strong> (Servidor despertando, puedes continuar o reintentar en unos segundos).`);
         }
       }
