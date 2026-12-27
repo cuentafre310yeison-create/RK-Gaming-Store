@@ -1040,7 +1040,6 @@
       showAlert("verifyAlert", "al-warn", `⚠️ ID listo (${pid}); no se pudo leer el nick ahora.`);
     }
   }
-      }
 
       const recent = JSON.parse(localStorage.getItem("rk_recent_ids") || "[]").filter(x => x.id !== pid);
       recent.unshift({ id: pid, nick: verifiedNick });
