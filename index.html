@@ -371,6 +371,94 @@
   line-height: 1.45;
   opacity: 0.88;
 }
+  .rk-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 10px;
+  scrollbar-width: none;
+}
+.rk-tabs::-webkit-scrollbar { display: none; }
+
+.rk-tab {
+  white-space: nowrap;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 196, 0, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e5e7eb;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rk-tab.active {
+  background: linear-gradient(135deg, #ffc400, #ff9900);
+  color: #14110b;
+  border-color: transparent;
+}
+
+.rk-tray-note {
+  grid-column: 1 / -1;
+  font-size: 11px;
+  opacity: 0.82;
+  padding: 4px 2px;
+}
+
+.rk-tray-sub {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffc400;
+  margin-top: 6px;
+}
+
+.rk-tray-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.rk-item-card {
+  border-radius: 14px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: grid;
+  gap: 6px;
+}
+
+.rk-item-tag {
+  font-size: 10px;
+  font-weight: 800;
+  color: #ffc400;
+  text-transform: uppercase;
+}
+
+.rk-item-price {
+  font-size: 15px;
+  font-weight: 800;
+  color: #fde68a;
+}
+
+.rk-btn-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: none;
+  background: #16a34a;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+}
+.rk-btn-wa:active {
+  transform: scale(0.98);
+}
     
   </style>
 </head>
@@ -437,6 +525,15 @@
         <div id="stockZeroBanner" class="alert al-err hidden">
           ⛔ <strong>Recargas de diamantes apagadas temporalmente por falta de stock.</strong> Estamos recargando saldo; vuelve en unos minutos.
         </div>
+        <div id="rkTraysBar" class="rk-tabs">
+  <button type="button" class="rk-tab active" data-tray="diamantes" onclick="switchTray('diamantes', this)">💎 Diamantes</button>
+  <button type="button" class="rk-tab" data-tray="evo" onclick="switchTray('evo', this)">🔫 Fragmentos y Cajas Evo</button>
+  <button type="button" class="rk-tab" data-tray="booyah" onclick="switchTray('booyah', this)">🎟️ Pase Booyah</button>
+  <button type="button" class="rk-tab" data-tray="membresias" onclick="switchTray('membresias', this)">👑 Membresías</button>
+</div>
+
+<div id="rkTrayContent" class="rk-tray-grid hidden"></div>
+        
         <div class="pkg-grid" id="packagesGrid"></div>
         <button class="btn btn-gold" style="width:100%; font-size:14px; padding:14px;" id="btnRecargarAhora" onclick="abrirConfirmacionCompra()">
           Recargar Ahora
@@ -1529,6 +1626,95 @@ function ocultarCorreoTop(valor) {
     actualizarEstadoStockUI();
     renderTop3YProgreso();
     restaurarSesion();
+                                      const RK_TRAYS = {
+  evo: [
+    { group: 'Fragmentos', id: 'frag-30', tag: 'Fragmentos', name: '30 Fragmentos', desc: 'Pedido directo por WhatsApp', price: 'S/ 4.50' },
+    { group: 'Fragmentos', id: 'frag-90', tag: 'Fragmentos', name: '90 Fragmentos', desc: 'Pedido directo por WhatsApp', price: 'S/ 13.00' },
+    { group: 'Fragmentos', id: 'frag-150', tag: 'Fragmentos', name: '150 Fragmentos', desc: 'Pedido directo por WhatsApp', price: 'S/ 20.00' },
+    { group: 'Fragmentos', id: 'frag-300', tag: 'Fragmentos', name: '300 Fragmentos', desc: 'Pedido directo por WhatsApp', price: 'S/ 39.50' },
+    { group: 'Fragmentos', id: 'frag-600', tag: 'Fragmentos', name: '600 Fragmentos', desc: 'Pedido directo por WhatsApp', price: 'S/ 76.90' },
+    { group: 'Fragmentos', id: 'frag-1200', tag: 'Fragmentos', name: '1200 Fragmentos', desc: 'Pedido directo por WhatsApp', price: 'S/ 149.00' },
+    { group: 'Fragmentos', id: 'frag-1500', tag: 'Fragmentos', name: '1500 Fragmentos', desc: 'Pedido directo por WhatsApp', price: 'S/ 172.00' },
+
+    { group: 'Cajas Evolutivas', id: 'caja-30', tag: 'Cajas Evo', name: '30 Cajas Evolutivas', desc: 'Pedido directo por WhatsApp', price: 'S/ 4.50' },
+    { group: 'Cajas Evolutivas', id: 'caja-90', tag: 'Cajas Evo', name: '90 Cajas Evolutivas', desc: 'Pedido directo por WhatsApp', price: 'S/ 13.00' },
+    { group: 'Cajas Evolutivas', id: 'caja-150', tag: 'Cajas Evo', name: '150 Cajas Evolutivas', desc: 'Pedido directo por WhatsApp', price: 'S/ 20.00' },
+    { group: 'Cajas Evolutivas', id: 'caja-300', tag: 'Cajas Evo', name: '300 Cajas Evolutivas', desc: 'Pedido directo por WhatsApp', price: 'S/ 39.50' },
+    { group: 'Cajas Evolutivas', id: 'caja-600', tag: 'Cajas Evo', name: '600 Cajas Evolutivas', desc: 'Pedido directo por WhatsApp', price: 'S/ 76.90' },
+    { group: 'Cajas Evolutivas', id: 'caja-1200', tag: 'Cajas Evo', name: '1200 Cajas Evolutivas', desc: 'Pedido directo por WhatsApp', price: 'S/ 149.00' },
+    { group: 'Cajas Evolutivas', id: 'caja-1500', tag: 'Cajas Evo', name: '1500 Cajas Evolutivas', desc: 'Pedido directo por WhatsApp', price: 'S/ 172.00' }
+  ],
+  booyah: [
+    { group: 'Pase Booyah', id: 'booyah-normal', tag: 'Pase', name: 'Pase Booyah', desc: 'Pedido directo por WhatsApp', price: 'S/ 5.50' }
+  ],
+  membresias: [
+    { group: 'Membresías', id: 'mem-basica', tag: 'Básica', name: 'Membresía Básica', desc: 'Pedido directo por WhatsApp', price: 'S/ 2.00' },
+    { group: 'Membresías', id: 'mem-semanal', tag: 'Semanal', name: 'Membresía Semanal', desc: 'Pedido directo por WhatsApp', price: 'S/ 7.00' },
+    { group: 'Membresías', id: 'mem-mensual', tag: 'Mensual', name: 'Membresía Mensual', desc: 'Pedido directo por WhatsApp', price: 'S/ 27.40' }
+  ]
+};
+
+function switchTray(trayKey, btnEl) {
+  document.querySelectorAll('#rkTraysBar .rk-tab').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+
+  const legacyGrid = document.getElementById('packagesGrid');
+  const trayBox = document.getElementById('rkTrayContent');
+
+  if (trayKey === 'diamantes') {
+    if (legacyGrid) legacyGrid.classList.remove('hidden');
+    if (trayBox) trayBox.classList.add('hidden');
+    return;
+  }
+
+  if (legacyGrid) legacyGrid.classList.add('hidden');
+  if (!trayBox) return;
+
+  const items = RK_TRAYS[trayKey] || [];
+  let currentGroup = '';
+  let html = `
+    <div class="rk-tray-note">
+      Estos productos se coordinan por WhatsApp (no descuentan saldo de tu cuenta).
+    </div>
+  `;
+
+  for (const item of items) {
+    if (item.group && item.group !== currentGroup) {
+      currentGroup = item.group;
+      html += `<div class="rk-tray-sub">${currentGroup}</div>`;
+    }
+    html += `
+      <div class="rk-item-card">
+        <span class="rk-item-tag">${item.tag}</span>
+        <strong style="font-size:13px;">${item.name}</strong>
+        <span style="font-size:11px; opacity:.75;">${item.desc}</span>
+        <div class="rk-item-price">${item.price}</div>
+        <button type="button" class="rk-btn-wa" onclick="solicitarPorWhatsApp('${item.id}')">Pedir por WhatsApp</button>
+      </div>
+    `;
+  }
+
+  trayBox.innerHTML = html;
+  trayBox.classList.remove('hidden');
+}
+
+function solicitarPorWhatsApp(itemId) {
+  const all = Object.values(RK_TRAYS).flat();
+  const item = all.find(x => x.id === itemId);
+  if (!item) return;
+
+  const phone = (typeof WHATSAPP_ADMIN !== 'undefined' && WHATSAPP_ADMIN) ? WHATSAPP_ADMIN : '51926094610';
+  const idInput = document.getElementById('playerIdInput');
+  const playerId = idInput && idInput.value.trim() ? idInput.value.trim() : 'No ingresado aún';
+
+  const msg =
+    `Hola RK Gaming Store, quiero solicitar:\n` +
+    `• Producto: ${item.name} (${item.price})\n` +
+    `• ID Free Fire LATAM: ${playerId}`;
+
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+}
+                                      
   </script>
 </body>
 </html>
