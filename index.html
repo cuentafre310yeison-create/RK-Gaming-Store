@@ -459,6 +459,171 @@
 .rk-btn-wa:active {
   transform: scale(0.98);
 }
+   .rk-cyber-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(5, 9, 16, 0.86);
+  backdrop-filter: blur(8px);
+}
+.rk-cyber-overlay.is-open {
+  display: flex;
+}
+.rk-cyber-frame {
+  position: relative;
+  width: min(370px, 100%);
+  border-radius: 24px;
+  padding: 2px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 34px rgba(0, 229, 255, 0.22);
+  animation: rkCyberPop 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rk-cyber-frame::before {
+  content: "";
+  position: absolute;
+  inset: -65%;
+  background: conic-gradient(from 0deg, transparent, #00e5ff, #00b8d4, transparent 62%);
+  animation: rkCyberSpin 3.4s linear infinite;
+}
+.rk-cyber-card {
+  position: relative;
+  z-index: 1;
+  border-radius: 22px;
+  padding: 20px 18px;
+  color: #e6f7ff;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.16), transparent 58%),
+    linear-gradient(170deg, #0c1522, #070b12);
+}
+.rk-cyber-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+.rk-cyber-top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7eeeff;
+  margin-bottom: 12px;
+}
+.rk-cyber-ring-wrap {
+  position: relative;
+  z-index: 3;
+  width: 118px;
+  height: 118px;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+}
+.rk-cyber-ring-wrap svg {
+  width: 118px;
+  height: 118px;
+  transform: rotate(-90deg);
+}
+.rk-cyber-ring-bg {
+  fill: none;
+  stroke: rgba(0, 229, 255, 0.16);
+  stroke-width: 8;
+}
+.rk-cyber-ring-fg {
+  fill: none;
+  stroke: #00e5ff;
+  stroke-width: 8;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.85));
+  transition: stroke-dashoffset 0.12s linear, stroke 0.25s ease;
+}
+.rk-cyber-pct {
+  position: absolute;
+  font-size: 22px;
+  font-weight: 900;
+  color: #ffffff;
+}
+.rk-cyber-title {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+.rk-cyber-sub {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  font-size: 12px;
+  color: #9ad8ea;
+  margin: 0 0 12px;
+}
+.rk-cyber-steps {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 11px;
+}
+.rk-cyber-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(0, 229, 255, 0.12);
+  color: #7da3b5;
+}
+.rk-cyber-step.is-active {
+  color: #ffffff;
+  border-color: rgba(0, 229, 255, 0.55);
+  background: rgba(0, 229, 255, 0.1);
+}
+.rk-cyber-step.is-done {
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.35);
+}
+.rk-cyber-ticket {
+  position: relative;
+  z-index: 3;
+  display: none;
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px dashed rgba(0, 229, 255, 0.5);
+  background: rgba(0, 229, 255, 0.07);
+  font-size: 12px;
+}
+.rk-cyber-ticket.is-visible {
+  display: grid;
+  gap: 4px;
+}
+.rk-cyber-ticket-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+@keyframes rkCyberSpin {
+  to { transform: rotate(360deg); }
+}
+@keyframes rkCyberPop {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+  }
     
   </style>
 </head>
@@ -1698,6 +1863,79 @@ function switchTray(trayKey, btnEl) {
   trayBox.classList.remove('hidden');
 }
 
+  if (!modal || !ring || !pctEl || !titleEl || !subEl) {
+    rkCyberBusy = false;
+    return Promise.resolve();
+  }
+
+  const circumference = 314.16;
+  const pasoMs = opts.pasoMs || 48;
+  const itemLabel = opts.itemLabel || 'Recarga Free Fire';
+  const playerId = opts.playerId || 'LATAM';
+  const orderCode = 'RK-' + Math.floor(100000 + Math.random() * 900000);
+
+  return new Promise(resolve => {
+    let pct = 0;
+    ring.style.stroke = '#00e5ff';
+    ring.style.strokeDashoffset = String(circumference);
+    pctEl.style.color = '#ffffff';
+    pctEl.textContent = '0%';
+    titleEl.textContent = 'Validando datos...';
+    subEl.textContent = opts.subtitulo || 'Conectando con RK Gaming Store';
+    if (badgeEl) badgeEl.textContent = opts.badge || 'CYAN CYBER';
+    if (ticketEl) ticketEl.classList.remove('is-visible');
+
+    steps.forEach(s => s.classList.remove('is-active', 'is-done'));
+    if (steps[0]) steps[0].classList.add('is-active');
+
+    modal.classList.add('is-open');
+
+    const timer = setInterval(() => {
+      pct = Math.min(100, pct + 2);
+      const offset = circumference - (circumference * pct) / 100;
+      ring.style.strokeDashoffset = String(offset);
+      pctEl.textContent = `${pct}%`;
+
+      if (pct >= 25 && pct < 55) {
+        if (steps[0]) { steps[0].classList.remove('is-active'); steps[0].classList.add('is-done'); }
+        if (steps[1]) steps[1].classList.add('is-active');
+        titleEl.textContent = 'Verificando ID...';
+      } else if (pct >= 55 && pct < 85) {
+        if (steps[1]) { steps[1].classList.remove('is-active'); steps[1].classList.add('is-done'); }
+        if (steps[2]) steps[2].classList.add('is-active');
+        titleEl.textContent = opts.pasoMedio || 'Enviando solicitud...';
+      } else if (pct >= 85 && pct < 100) {
+        if (steps[2]) { steps[2].classList.remove('is-active'); steps[2].classList.add('is-done'); }
+        if (steps[3]) steps[3].classList.add('is-active');
+        titleEl.textContent = 'Confirmando orden...';
+      }
+
+      if (pct >= 100) {
+        clearInterval(timer);
+        steps.forEach(s => { s.classList.remove('is-active'); s.classList.add('is-done'); });
+        ring.style.stroke = '#22c55e';
+        pctEl.style.color = '#4ade80';
+        pctEl.textContent = '✓';
+        titleEl.textContent = opts.tituloFinal || '¡Listo para entregar!';
+        subEl.textContent = opts.subtituloFinal || 'Comprobante generado';
+
+        document.getElementById('rkTicketOrder').textContent = orderCode;
+        document.getElementById('rkTicketItem').textContent = itemLabel;
+        document.getElementById('rkTicketId').textContent = playerId;
+        if (ticketEl) ticketEl.classList.add('is-visible');
+
+        rkExplodeParticles(canvas);
+
+        setTimeout(() => {
+          modal.classList.remove('is-open');
+          rkCyberBusy = false;
+          resolve();
+        }, opts.cierreMs || 1400);
+      }
+    }, pasoMs);
+  });
+}
+
 function solicitarPorWhatsApp(itemId) {
   const all = Object.values(RK_TRAYS).flat();
   const item = all.find(x => x.id === itemId);
@@ -1712,10 +1950,61 @@ function solicitarPorWhatsApp(itemId) {
     `• Producto: ${item.name} (${item.price})\n` +
     `• ID Free Fire LATAM: ${playerId}`;
 
-  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
-}
+  ejecutarModalCyber({
+    badge: 'WHATSAPP DIRECTO',
+    itemLabel: `${item.name} (${item.price})`,
+    playerId,
+    subtitulo: `Preparando pedido para ID ${playerId}`,
+    pasoMedio: 'Armando mensaje de WhatsApp...',
+    tituloFinal: 'Abriendo WhatsApp...',
+    subtituloFinal: 'No se descontó saldo de tu cuenta',
+    pasoMs: 24,
+    cierreMs: 900
+  }).then(() => {
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+  });
+                                      }
+                                      
                                       
   </script>
+  <div id="rkCyberModal" class="rk-cyber-overlay" aria-live="polite">
+  <div class="rk-cyber-frame">
+    <div class="rk-cyber-card">
+      <canvas id="rkCyberParticles" class="rk-cyber-canvas"></canvas>
+
+      <div class="rk-cyber-top">
+        <span>RK GAMING STORE</span>
+        <span id="rkCyberModeBadge">CYAN CYBER</span>
+      </div>
+
+      <div class="rk-cyber-ring-wrap">
+        <svg viewBox="0 0 120 120">
+          <circle class="rk-cyber-ring-bg" cx="60" cy="60" r="50"></circle>
+          <circle id="rkCyberRingFg" class="rk-cyber-ring-fg" cx="60" cy="60" r="50"
+            stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+        </svg>
+        <div id="rkCyberPct" class="rk-cyber-pct">0%</div>
+      </div>
+
+      <h3 id="rkCyberTitle" class="rk-cyber-title">Iniciando proceso...</h3>
+      <p id="rkCyberSub" class="rk-cyber-sub">Conectando con RK Gaming Store</p>
+
+      <div id="rkCyberSteps" class="rk-cyber-steps">
+        <div class="rk-cyber-step" data-step="0">1. Validando ID y paquete</div>
+        <div class="rk-cyber-step" data-step="1">2. Sincronizando canal LATAM</div>
+        <div class="rk-cyber-step" data-step="2">3. Preparando entrega</div>
+        <div class="rk-cyber-step" data-step="3">4. Confirmación final</div>
+      </div>
+
+      <div id="rkCyberTicket" class="rk-cyber-ticket">
+        <div class="rk-cyber-ticket-row"><span>Orden</span><strong id="rkTicketOrder">-</strong></div>
+        <div class="rk-cyber-ticket-row"><span>Producto</span><strong id="rkTicketItem">-</strong></div>
+        <div class="rk-cyber-ticket-row"><span>ID Jugador</span><strong id="rkTicketId">-</strong></div>
+      </div>
+    </div>
+  </div>
+  </div>
+  
 </body>
 </html>
   
