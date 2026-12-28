@@ -1862,7 +1862,70 @@ function switchTray(trayKey, btnEl) {
   trayBox.innerHTML = html;
   trayBox.classList.remove('hidden');
 }
+let rkCyberBusy = false;
 
+function rkExplodeParticles(canvas) {
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = Math.max(1, Math.floor(rect.width));
+  canvas.height = Math.max(1, Math.floor(rect.height));
+
+  const cx = canvas.width / 2;
+  const cy = canvas.height * 0.42;
+  const colors = ['#00e5ff', '#7eeeff', '#4ade80', '#ffffff'];
+  const particles = Array.from({ length: 28 }, (_, i) => {
+    const angle = (Math.PI * 2 * i) / 28 + Math.random() * 0.2;
+    const speed = 1.8 + Math.random() * 3.6;
+    return {
+      x: cx,
+      y: cy,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      r: 2 + Math.random() * 2.5,
+      alpha: 1,
+      color: colors[i % colors.length]
+    };
+  });
+
+  let frame = 0;
+  function tick() {
+    frame += 1;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.08;
+      p.alpha = Math.max(0, 1 - frame / 34);
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    if (frame < 34) requestAnimationFrame(tick);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  requestAnimationFrame(tick);
+}
+
+function ejecutarModalCyber(opts = {}) {
+  if (rkCyberBusy) return Promise.resolve();
+  rkCyberBusy = true;
+
+  const modal = document.getElementById('rkCyberModal');
+  const ring = document.getElementById('rkCyberRingFg');
+  const pctEl = document.getElementById('rkCyberPct');
+  const titleEl = document.getElementById('rkCyberTitle');
+  const subEl = document.getElementById('rkCyberSub');
+  const badgeEl = document.getElementById('rkCyberModeBadge');
+  const ticketEl = document.getElementById('rkCyberTicket');
+  const steps = Array.from(document.querySelectorAll('#rkCyberSteps .rk-cyber-step'));
+  const canvas = document.getElementById('rkCyberParticles');
+    
   if (!modal || !ring || !pctEl || !titleEl || !subEl) {
     rkCyberBusy = false;
     return Promise.resolve();
