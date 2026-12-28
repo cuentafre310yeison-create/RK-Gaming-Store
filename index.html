@@ -1466,8 +1466,25 @@
         });
         localStorage.setItem("rk_orders", JSON.stringify(localOrders));
 
-        cerrarModalCompra();
-        showAlert("buyAlert", "al-ok", `🎉 <strong>Recarga realizada, Gracias por su preferencia RK.</strong> ${selectedPkg.title} al ID ${pid}.`);
+            const nickActual = (typeof verifiedNick !== "undefined" && verifiedNick)
+      ? verifiedNick
+      : `Jugador #${pid.slice(-4)}`;
+
+    await ejecutarModalCyber({
+      badge: "DIAMANTES LATAM",
+      itemLabel: `${selectedPkg.title} (S/ ${Number(selectedPkg.price).toFixed(2)})`,
+      playerId: pid,
+      subtitulo: `${nickActual} • Saldo restante: S/ ${nuevoSaldo.toFixed(2)}`,
+      pasoMedio: "Confirmando recarga con servidor...",
+      tituloFinal: "¡Recarga completada!",
+      subtituloFinal: `Nuevo saldo: S/ ${nuevoSaldo.toFixed(2)}`,
+      pasoMs: 28,
+      cierreMs: 1300
+    });
+
+    cerrarModalCompra();
+    showAlert("buyAlert", "al-ok", `🎉 <strong>Recarga realizada</strong> para ID ${pid}.`);
+        
       } catch (err) {
         alert("Error: " + err.message);
       } finally {
@@ -1629,7 +1646,7 @@ function ocultarCorreoTop(valor) {
         if (!res.ok) {
           const errData = await res.json();
           throw new Error(errData.message || "Error al guardar solicitud");
-        }
+        }n
 
         localOrders.unshift({
           tipo: "Acreditación de Saldo",
