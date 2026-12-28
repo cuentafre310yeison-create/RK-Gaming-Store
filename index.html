@@ -343,6 +343,35 @@
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 18px; padding: 18px; width: 100%; max-width: 400px; display: grid; gap: 12px;
     }
+    .rk-faq {
+  margin: 18px 0;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 196, 0, 0.25);
+}
+.rk-faq h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: #ffc400;
+}
+.rk-faq details {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 9px 0;
+}
+.rk-faq summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.94rem;
+  list-style: none;
+}
+.rk-faq p {
+  margin: 6px 0 2px;
+  font-size: 0.89rem;
+  line-height: 1.45;
+  opacity: 0.88;
+}
+    
   </style>
 </head>
 <body>
@@ -446,6 +475,49 @@
           <a class="btn btn-ok" style="text-decoration:none;" href="https://wa.me/51926094610?text=Hola%20RK%20Gaming%20Store,%20necesito%20ayuda%20con%20una%20recarga" target="_blank">WhatsApp Soporte</a>
         </div>
       </div>
+            </div>
+
+      <section id="rkFaq" class="rk-faq">
+        <h3>Preguntas frecuentes</h3>
+
+        <details>
+          <summary>¿Dónde encuentro mi ID de jugador?</summary>
+          <p>Abre Free Fire, entra a tu perfil (arriba a la izquierda) y copia el número que aparece debajo de tu apodo.</p>
+        </details>
+
+        <details>
+          <summary>¿Es seguro recargar solo con mi ID?</summary>
+          <p>Sí. Nunca te pedimos contraseña; verificas tu nick de LATAM antes de pagar para evitar errores.</p>
+        </details>
+
+        <details>
+          <summary>¿Puedo recargar para un amigo?</summary>
+          <p>Sí, solo ingresa el ID de esa persona y confirma que el nick verificado sea el correcto antes de continuar.</p>
+        </details>
+
+        <details>
+          <summary>¿Por qué a veces hay precios distintos a videos viejos?</summary>
+          <p>Los precios se ajustan según stock, bonos activos y tipo de cambio del momento. El precio válido siempre es el de la web.</p>
+        </details>
+
+        <details>
+          <summary>¿Qué métodos de pago aceptan y cuánto tarda?</summary>
+          <p>Trabajamos con las opciones habilitadas en la tienda (como Yape, Plin o saldo en cuenta). Suele ser rápido; si hay revisión, queda para soporte.</p>
+        </details>
+
+        <details>
+          <summary>¿Por qué el Top 3 muestra correos con ***?</summary>
+          <p>Para proteger la privacidad de los clientes. El ranking se actualiza con recargas aprobadas.</p>
+        </details>
+
+        <details>
+          <summary>¿Qué necesito enviar si pido ayuda a soporte?</summary>
+          <p>Tu ID de jugador, el paquete elegido y la captura o código de tu comprobante.</p>
+        </details>
+      </section>
+    </section>
+    <section id="viewRecargar" class="hidden" style="display:grid; gap:14px;">
+      
     </section>
         <section id="viewRecargar" class="hidden" style="display:grid; gap:14px;">
       <div class="pay-accordion">
