@@ -1308,39 +1308,61 @@
         }
                                       
 
-    function updateUIUser() {
-      const sub = document.getElementById("headerUserSub");
-      const saldoEl = document.getElementById("headerSaldo");
-      const btnAcc = document.getElementById("headerAccountBtn");
-      const authCard = document.getElementById("authCard");
-      const profCard = document.getElementById("profileCard");
-      const adminCard = document.getElementById("adminOnlyCard");
+function updateUIUser() {
+  const sub = document.getElementById("headerUserSub");
+  const saldoEl = document.getElementById("headerSaldo");
+  const btnAcc = document.getElementById("headerAccountBtn");
+  const authCard = document.getElementById("authCard");
+  const profCard = document.getElementById("profileCard");
+  const adminCard = document.getElementById("adminOnlyCard");
 
-      if (currentUser) {
-        sub.textContent = currentUser.nombre;
-        saldoEl.textContent = `S/ ${Number(currentUser.saldo || 0).toFixed(2)}`;
-        btnAcc.textContent = "Perfil";
-        authCard.classList.add("hidden");
-        profCard.classList.remove("hidden");
-        document.getElementById("profName").textContent = currentUser.nombre;
-        document.getElementById("profSaldo").textContent = `S/ ${Number(currentUser.saldo || 0).toFixed(2)}`;
-        document.getElementById("profDias").textContent = `${Number(currentUser.diamantes || 0).toLocaleString()} 💎`;
+  if (currentUser) {
+    const nombre = currentUser.nombre || currentUser.email || "Usuario RK";
+    const saldo = Number(currentUser.saldo || 0);
+    const diamantes = Number(currentUser.diamantes_acumulados || currentUser.diamantes || 0);
+    const gasto = Number(currentUser.gasto_acumulado ?? currentUser.gasto ?? 0);
 
-        if (currentUser.nombre.toLowerCase() === ADMIN_ACCOUNT_USER.toLowerCase()) {
-          adminCard.classList.remove("hidden");
-        } else {
-          adminCard.classList.add("hidden");
-        }
-      } else {
-        sub.textContent = "Inicia sesión para recargar";
-        saldoEl.textContent = "S/ 0.00";
-        btnAcc.textContent = "Entrar";
-        authCard.classList.remove("hidden");
-        profCard.classList.add("hidden");
-        adminCard.classList.add("hidden");
-      }
-      renderTop3YProgreso();
+    if (sub) sub.textContent = nombre;
+    if (saldoEl) saldoEl.textContent = `S/ ${saldo.toFixed(2)}`;
+    if (btnAcc) btnAcc.textContent = "Perfil";
+
+    if (authCard) authCard.classList.add("hidden");
+    if (profCard) profCard.classList.remove("hidden");
+
+    const profName = document.getElementById("profName");
+    const profSaldo = document.getElementById("profSaldo");
+    const profDias = document.getElementById("profDias");
+    const rkAvatar = document.getElementById("rkAvatar");
+
+    if (profName) profName.textContent = nombre;
+    if (profSaldo) profSaldo.textContent = `S/ ${saldo.toFixed(2)}`;
+    if (profDias) profDias.textContent = `${diamantes} 💎`;
+    if (rkAvatar) rkAvatar.textContent = nombre.slice(0, 2).toUpperCase();
+
+    if (typeof renderVipPerfilRK === "function") {
+      renderVipPerfilRK(gasto);
     }
+
+    if (adminCard) {
+      const esAdmin = typeof ADMIN_ACCOUNT !== "undefined" &&
+        String(nombre).toLowerCase() === String(ADMIN_ACCOUNT).toLowerCase();
+      adminCard.classList.toggle("hidden", !esAdmin);
+    }
+  } else {
+    if (sub) sub.textContent = "Inicia sesión para recargar";
+    if (saldoEl) saldoEl.textContent = "S/ 0.00";
+    if (btnAcc) btnAcc.textContent = "Entrar";
+
+    if (authCard) authCard.classList.remove("hidden");
+    if (profCard) profCard.classList.add("hidden");
+    if (adminCard) adminCard.classList.add("hidden");
+  }
+
+  if (typeof renderTop3YProgreso === "function") {
+    renderTop3YProgreso();
+  }
+}
+                                      
 
     function setAuthMode(mode) {
       authMode = mode;
