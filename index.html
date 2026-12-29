@@ -1275,31 +1275,41 @@
       alert("✅ " + msg + ": " + txt);
     }
 
-    function goView(view) {
-      ["viewTienda", "viewRecargar", "viewCompras", "viewCuenta"].forEach(v => document.getElementById(v).classList.add("hidden"));
-      ["navTienda", "navCompras", "navCuenta"].forEach(n => document.getElementById(n).classList.remove("active"));
+        function goView(view) {
+      const views = ["viewTienda", "viewRecargar", "viewCompras", "viewCuenta"];
+      views.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const isTarget = id === "view" + view.charAt(0).toUpperCase() + view.slice(1);
+        el.classList.toggle("hidden", !isTarget);
+        el.style.display = isTarget ? "grid" : "none";
+      });
+
+      ["navTienda", "navCompras", "navCuenta"].forEach((id) => {
+        const nav = document.getElementById(id);
+        if (nav) nav.classList.remove("active");
+      });
 
       if (view === "tienda") {
-        document.getElementById("viewTienda").classList.remove("hidden");
-        document.getElementById("navTienda").classList.add("active");
+        document.getElementById("navTienda")?.classList.add("active");
       } else if (view === "recargar") {
         if (!currentUser) {
           goView("cuenta");
           showAlert("authAlert", "al-warn", "Inicia sesión o crea tu cuenta primero para recargar saldo.");
           return;
         }
-        document.getElementById("viewRecargar").classList.remove("hidden");
-        irPasoRecarga(1);
+        if (typeof irPasoRecarga === "function") irPasoRecarga(1);
       } else if (view === "compras") {
-        document.getElementById("viewCompras").classList.remove("hidden");
-        document.getElementById("navCompras").classList.add("active");
-        cargarHistorial();
+        document.getElementById("navCompras")?.classList.add("active");
+        if (typeof cargarHistorial === "function") cargarHistorial();
       } else if (view === "cuenta") {
-        document.getElementById("viewCuenta").classList.remove("hidden");
-        document.getElementById("navCuenta").classList.add("active");
+        document.getElementById("navCuenta")?.classList.add("active");
+        if (typeof updateUIUser === "function") updateUIUser();
       }
+
       window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+        }
+                                      
 
     function updateUIUser() {
       const sub = document.getElementById("headerUserSub");
