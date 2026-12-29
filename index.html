@@ -624,6 +624,125 @@
   from { transform: scale(0.92); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
   }
+   /* === TÉRMINOS Y CONDICIONES — RK GAMING STORE === */
+.rk-tc-link {
+  background: none;
+  border: none;
+  color: #00e5ff;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+.rk-tc-link:hover { color: #7eeeff; }
+
+.rk-tc-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 12px 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.4;
+}
+.rk-tc-check input[type="checkbox"] {
+  accent-color: #00e5ff;
+  margin-top: 2px;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.rk-tc-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(3, 8, 15, 0.84);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.rk-tc-overlay.hidden { display: none !important; }
+
+.rk-tc-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(165deg, #0b1422 0%, #070c14 100%);
+  border: 1px solid rgba(0, 229, 255, 0.42);
+  border-radius: 16px;
+  box-shadow: 0 0 32px rgba(0, 184, 212, 0.22);
+  overflow: hidden;
+  color: #e6f1f8;
+}
+.rk-tc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+  background: rgba(0, 229, 255, 0.06);
+}
+.rk-tc-head h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #00e5ff;
+  letter-spacing: 0.3px;
+}
+.rk-tc-head small {
+  display: block;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 2px;
+}
+.rk-tc-close {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.rk-tc-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: rgba(230, 241, 248, 0.9);
+}
+.rk-tc-body h4 {
+  margin: 14px 0 4px;
+  font-size: 13px;
+  color: #fbbf24;
+}
+.rk-tc-body h4:first-child { margin-top: 0; }
+.rk-tc-body p, .rk-tc-body ul { margin: 0 0 8px; }
+.rk-tc-body ul { padding-left: 18px; }
+.rk-tc-foot {
+  padding: 12px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.25);
+}
+.rk-tc-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 9px 16px;
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #00e5ff, #00b8d4);
+  color: #041016;
+              }
     
   </style>
 </head>
@@ -700,6 +819,11 @@
 <div id="rkTrayContent" class="rk-tray-grid hidden"></div>
         
         <div class="pkg-grid" id="packagesGrid"></div>
+        <label class="rk-tc-check">
+  <input type="checkbox" id="chkTerminosBuy" />
+  <span>He verificado mi ID y acepto los <button type="button" class="rk-tc-link" onclick="abrirTerminosRK()">Términos y Condiciones</button>.</span>
+        </label>
+        
         <button class="btn btn-gold" style="width:100%; font-size:14px; padding:14px;" id="btnRecargarAhora" onclick="abrirConfirmacionCompra()">
           Recargar Ahora
         </button>
@@ -776,6 +900,10 @@
           <summary>¿Qué necesito enviar si pido ayuda a soporte?</summary>
           <p>Tu ID de jugador, el paquete elegido y la captura o código de tu comprobante.</p>
         </details>
+        <div style="text-align:center; margin-top:10px;">
+  <button type="button" class="rk-tc-link" onclick="abrirTerminosRK()">Términos y Condiciones</button>
+        </div>
+        
       </section>
     </section>
     <section id="viewRecargar" class="hidden" style="display:grid; gap:14px;">
@@ -1381,6 +1509,12 @@
       renderRecentIds();
         }
                                           function abrirConfirmacionCompra() {
+                                              const chkTc = document.getElementById("chkTerminosBuy");
+  if (chkTc && !chkTc.checked) {
+    showAlert("buyAlert", "al-warn", "Debes aceptar los Términos y Condiciones antes de continuar.");
+    return;
+  }
+                                            
       if (creditoCentralUsd < COSTO_MINIMO_USD || creditoCentralUsd < selectedPkg.costUsd) {
         showAlert("buyAlert", "al-err", "⛔ No hay stock disponible en Central One para este paquete. Las recargas están apagadas temporalmente.");
         actualizarEstadoStockUI();
@@ -2045,6 +2179,21 @@ function solicitarPorWhatsApp(itemId) {
   });
                                       }
                                       
+  function abrirTerminosRK() {
+  const m = document.getElementById("rkTermsModal");
+  if (m) m.classList.remove("hidden");
+}
+
+function cerrarTerminosRK() {
+  const m = document.getElementById("rkTermsModal");
+  if (m) m.classList.add("hidden");
+}
+
+function aceptarYCerrarTerminosRK() {
+  const chk = document.getElementById("chkTerminosBuy");
+  if (chk) chk.checked = true;
+  cerrarTerminosRK();
+}
                                       
   </script>
   <div id="rkCyberModal" class="rk-cyber-overlay" aria-live="polite">
@@ -2084,6 +2233,52 @@ function solicitarPorWhatsApp(itemId) {
     </div>
   </div>
   </div>
+  <!-- Modal Términos y Condiciones -->
+<div id="rkTermsModal" class="rk-tc-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="rkTcTitle">
+  <div class="rk-tc-modal">
+    <div class="rk-tc-head">
+      <div>
+        <h3 id="rkTcTitle">Términos y Condiciones</h3>
+        <small>RK Gaming Store • Última actualización: diciembre 2026</small>
+      </div>
+      <button type="button" class="rk-tc-close" onclick="cerrarTerminosRK()" aria-label="Cerrar">×</button>
+    </div>
+
+    <div class="rk-tc-body">
+      <h4>1. Naturaleza del servicio y aceptación</h4>
+      <p><strong>RK Gaming Store</strong> es una tienda digital independiente dedicada a la intermediación y venta de recargas, membresías, pases, fragmentos e ítems digitales para videojuegos. Al registrarse, cargar saldo o realizar un pedido en esta web o por WhatsApp, el cliente acepta íntegramente estos Términos y Condiciones.</p>
+
+      <h4>2. Responsabilidad del ID y región</h4>
+      <p>El cliente es el único responsable de verificar y confirmar que el <strong>ID de jugador</strong>, nombre de usuario y <strong>región/servidor</strong> (por ejemplo, LATAM) sean correctos antes de finalizar la compra. Una vez procesada y acreditada una recarga al ID indicado, <strong>no proceden reembolsos, cambios ni reenvíos</strong> por errores en los datos suministrados por el cliente.</p>
+
+      <h4>3. Stock, precios y tiempos de entrega</h4>
+      <ul>
+        <li>Todos los paquetes, promociones, pases y artículos están sujetos a disponibilidad de stock en el momento de la ejecución.</li>
+        <li>Los tiempos de entrega pueden variar según la carga operativa o demoras externas de la plataforma del juego o del proveedor.</li>
+        <li>Si un pedido pagado no puede completarse por falta de stock o incidencia técnica atribuible a la tienda, se reembolsará el monto al saldo de la cuenta o se coordinará la devolución por el mismo medio de pago.</li>
+      </ul>
+
+      <h4>4. Saldo en cuenta y medios de pago</h4>
+      <p>Las acreditaciones de saldo realizadas mediante <strong>Yape, Plin, transferencia bancaria</strong> u otros medios habilitados requieren comprobante legible y número de operación válido. El saldo acreditado es de uso exclusivo para compras dentro de RK Gaming Store y se refleja una vez validada la transacción.</p>
+
+      <h4>5. Pedidos gestionados por WhatsApp</h4>
+      <p>Los productos solicitados mediante redirección a WhatsApp (incluyendo fragmentos, cajas evolutivas y pedidos especiales) se consideran confirmados únicamente tras la validación de disponibilidad, comprobante de pago e ID del jugador por parte de soporte.</p>
+
+      <h4>6. Prevención de fraude y seguridad</h4>
+      <p>RK Gaming Store se reserva el derecho de rechazar pedidos, retener entregas en verificación o suspender cuentas sin previo aviso ante indicios de <strong>comprobantes alterados o duplicados</strong>, suplantación de identidad, contracargos indebidos o uso abusivo de la plataforma.</p>
+
+      <h4>7. Garantía, reclamos y soporte</h4>
+      <p>Cualquier reclamo por un pedido pagado y no acreditado deberá reportarse a través de nuestro canal oficial de soporte por WhatsApp adjuntando el código de pedido o comprobante (<code>RK-...</code>), ID de jugador y captura de pantalla. No nos responsabilizamos por sanciones, suspensiones o cambios de políticas aplicados por los desarrolladores del juego a cuentas de terceros.</p>
+
+      <h4>8. Modificaciones</h4>
+      <p>RK Gaming Store puede actualizar precios, beneficios de niveles VIP y estos Términos y Condiciones en cualquier momento. Las compras ya confirmadas se rigen por las condiciones vigentes al momento de su validación.</p>
+    </div>
+
+    <div class="rk-tc-foot">
+      <button type="button" class="rk-tc-btn" onclick="aceptarYCerrarTerminosRK()">Entendido y aceptar</button>
+    </div>
+  </div>
+</div>
   
 </body>
 </html>
