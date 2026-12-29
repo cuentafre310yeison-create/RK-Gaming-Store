@@ -1344,10 +1344,17 @@ function updateUIUser() {
     }
 
     if (adminCard) {
-      const esAdmin = typeof ADMIN_ACCOUNT !== "undefined" &&
-        String(nombre).toLowerCase() === String(ADMIN_ACCOUNT).toLowerCase();
-      adminCard.classList.toggle("hidden", !esAdmin);
+  const userIdent = String(currentUser.nombre || "").trim().toLowerCase();
+  const emailIdent = String(currentUser.email || "").trim().toLowerCase();
+  const adminIdent = String(typeof ADMIN_ACCOUNT !== "undefined" ? ADMIN_ACCOUNT : "").trim().toLowerCase();
+  const esAdmin =
+    Boolean(adminIdent) &&
+    (userIdent === adminIdent || emailIdent === adminIdent);
+
+  adminCard.classList.toggle("hidden", !esAdmin);
+  adminCard.style.display = esAdmin ? "block" : "none";
     }
+    
   } else {
     if (sub) sub.textContent = "Inicia sesión para recargar";
     if (saldoEl) saldoEl.textContent = "S/ 0.00";
