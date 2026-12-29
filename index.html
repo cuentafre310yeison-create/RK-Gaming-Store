@@ -1817,7 +1817,7 @@ function ocultarCorreoTop(valor) {
         if (!res.ok) {
           const errData = await res.json();
           throw new Error(errData.message || "Error al guardar solicitud");
-        }n
+        }
 
         localOrders.unshift({
           tipo: "Acreditación de Saldo",
