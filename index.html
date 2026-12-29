@@ -1343,13 +1343,19 @@ function updateUIUser() {
       renderVipPerfilRK(gasto);
     }
 
-    if (adminCard) {
+if (adminCard) {
   const userIdent = String(currentUser.nombre || "").trim().toLowerCase();
   const emailIdent = String(currentUser.email || "").trim().toLowerCase();
   const adminIdent = String(typeof ADMIN_ACCOUNT !== "undefined" ? ADMIN_ACCOUNT : "").trim().toLowerCase();
   const esAdmin =
-    Boolean(adminIdent) &&
-    (userIdent === adminIdent || emailIdent === adminIdent);
+    userIdent === "onlyroyner07@gmail.com" ||
+    emailIdent === "onlyroyner07@gmail.com" ||
+    (Boolean(adminIdent) && (userIdent === adminIdent || emailIdent === adminIdent));
+
+  adminCard.classList.toggle("hidden", !esAdmin);
+  adminCard.style.display = esAdmin ? "grid" : "none";
+}
+    
 
   adminCard.classList.toggle("hidden", !esAdmin);
   adminCard.style.display = esAdmin ? "block" : "none";
