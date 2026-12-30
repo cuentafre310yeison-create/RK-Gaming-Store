@@ -821,9 +821,129 @@
   background: rgba(4, 12, 22, 0.85);
   border: 1px solid rgba(255, 215, 0, 0.3);
   border-radius: 14px;
-  padding: 13px;
+/* ===== PERFIL CIAN CYBER + ZONA VIP RK (FINAL) ===== */
+.rk-profile-cyber {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 88% 0%, rgba(0, 229, 255, 0.16), transparent 45%),
+    radial-gradient(circle at 12% 100%, rgba(255, 215, 0, 0.10), transparent 50%),
+    linear-gradient(165deg, #071320 0%, #09101a 55%, #060911 100%);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(0, 229, 255, 0.10);
   display: grid;
-  gap: 8px;
+  gap: 14px;
+}
+
+.rk-prof-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rk-prof-id {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.rk-avatar-ring {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  padding: 3px;
+  background: conic-gradient(from 0deg, #00e5ff, #0077ff, #ffd700, #00e5ff);
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.4);
+  flex-shrink: 0;
+}
+
+.rk-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #08121f;
+  color: #7ef6ff;
+  font-weight: 900;
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+}
+
+.rk-prof-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.rk-prof-name {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #f0fdff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rk-prof-badge {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(0, 229, 255, 0.14);
+  color: #00e5ff;
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.rk-id-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+.rk-id-copy:active { opacity: 0.7; }
+
+.rk-shield-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 215, 0, 0.08);
+  border: 1px solid rgba(255, 215, 0, 0.32);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.rk-balance-bar {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(0, 229, 255, 0.22);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rk-wallet-lbl { font-size: 11px; color: #9adbe8; text-transform: uppercase; letter-spacing: .6px; }
+.rk-wallet-val { font-size: 26px; font-weight: 900; color: #ffffff; text-shadow: 0 0 14px rgba(0, 229, 255, 0.45); line-height: 1.15; }
+
+.rk-vip-card {
+  display: grid;
+  gap: 7px;
+  padding: 2px 2px 0;
 }
 
 .rk-vip-top {
@@ -843,33 +963,167 @@
 
 .rk-vip-fill {
   height: 100%;
-  width: 0%;
+  min-width: 5%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #00e5ff, #ffd700);
-  transition: width 0.4s ease;
+  background: linear-gradient(90deg, #00e5ff, #38bdf8, #ffd700);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.55);
+  transition: width 0.45s ease;
 }
 
-.rk-stats-grid {
+.rk-vip-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #cbd5e1;
+}
+
+/* Banner Dorado ZONA VIP RK */
+.rk-zona-vip {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #1b1404 0%, #2d2006 50%, #1a1203 100%);
+  border: 1px solid rgba(255, 204, 51, 0.55);
+  box-shadow: 0 0 20px rgba(255, 196, 0, 0.16), inset 0 1px 0 rgba(255, 232, 133, 0.28);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.rk-zona-vip:active { transform: scale(0.985); }
+
+.rk-zona-vip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 215, 0, 0.16) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: rkVipShine 3.6s infinite;
+}
+
+@keyframes rkVipShine {
+  0% { transform: translateX(-120%); }
+  45%, 100% { transform: translateX(120%); }
+}
+
+.rk-zv-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #ffd700, #b8860b);
+  color: #1a1100;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  place-items: center;
+  font-size: 20px;
+  box-shadow: 0 0 14px rgba(255, 215, 0, 0.45);
+  flex-shrink: 0;
+}
+
+.rk-zv-title { font-size: 13.5px; font-weight: 900; color: #ffe066; letter-spacing: 0.4px; }
+.rk-zv-sub { font-size: 11px; color: #e2c777; }
+.rk-zv-arrow { font-size: 12px; font-weight: 800; color: #ffd700; white-space: nowrap; }
+
+/* Menú tipo lista limpia */
+.rk-menu-list {
+  display: grid;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.rk-menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: transparent;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  width: 100%;
+  text-align: left;
+  color: #f1f5f9;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rk-menu-row:active { background: rgba(0, 229, 255, 0.06); }
+
+.rk-menu-pill {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 165, 0, 0.18);
+  color: #ffb74d;
+  border: 1px solid rgba(255, 165, 0, 0.35);
+}
+
+.rk-logout-btn {
+  width: 100%;
+  padding: 11px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Modal ZONA VIP RK */
+.rk-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 14, 0.82);
+  backdrop-filter: blur(4px);
+  display: none;
+  place-items: center;
+  padding: 20px;
+  z-index: 9999;
+}
+
+.rk-modal-overlay.show { display: grid; }
+
+.rk-modal-gold {
+  width: 100%;
+  max-width: 340px;
+  background: linear-gradient(160deg, #1b1404, #0d0a04);
+  border: 1px solid rgba(255, 204, 51, 0.6);
+  border-radius: 18px;
+  padding: 22px 18px;
+  text-align: center;
+  box-shadow: 0 0 32px rgba(255, 196, 0, 0.25);
+  display: grid;
   gap: 10px;
 }
 
-.rk-stat {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(0, 229, 255, 0.16);
-  border-radius: 12px;
-  padding: 10px;
+/* Toast copiado */
+.rk-toast {
+  position: fixed;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: #062130;
+  color: #7ef6ff;
+  border: 1px solid rgba(0, 229, 255, 0.45);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.22s ease;
+  z-index: 10000;
 }
 
-.rk-stat-lbl { font-size: 11px; color: #94a3b8; }
-.rk-stat-val { font-size: 15px; font-weight: 800; color: #f8fafc; margin-top: 2px; }
-
-.rk-quick-menu {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  }
+.rk-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  
     
   </style>
 </head>
