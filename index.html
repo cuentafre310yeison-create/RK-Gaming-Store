@@ -1123,36 +1123,79 @@
 }
 
 .rk-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
- /* Parche final Mi Cuenta RK */
-#profileCard.hidden, #authCard.hidden { display: none !important; }
-#modalZonaVipRK {
-  position: fixed !important; inset: 0 !important;
-  display: none !important; place-items: center !important;
-  background: rgba(2, 6, 14, 0.85) !important; z-index: 9999 !important;
+/* ===== CSS FINAL MI CUENTA RK (PRIORIDAD ALTA) ===== */
+#profileCard.rk-profile-cyber {
+  background:
+    radial-gradient(circle at 88% 0%, rgba(0, 229, 255, 0.16), transparent 45%),
+    radial-gradient(circle at 12% 100%, rgba(255, 215, 0, 0.10), transparent 50%),
+    linear-gradient(165deg, #071320 0%, #09101a 55%, #060911 100%);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  border-radius: 20px;
+  padding: 16px;
+  display: grid;
+  gap: 14px;
 }
-#modalZonaVipRK.show { display: grid !important; }
-#rkToast {
-  position: fixed !important; left: 50% !important; bottom: 84px !important;
-  transform: translateX(-50%) !important; z-index: 10000 !important;
+
+#profileCard .rk-zona-vip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #1b1404 0%, #2d2006 50%, #1a1203 100%);
+  border: 1px solid rgba(255, 204, 51, 0.6);
+  box-shadow: 0 0 20px rgba(255, 196, 0, 0.16);
+  cursor: pointer;
 }
-#rkToast:not(.show) { display: none !important; }
-.rk-menu-list { display: grid !important; gap: 6px; border-top: none !important; }
-.rk-menu-row {
-  display: flex !important; align-items: center !important; justify-content: space-between !important;
-  width: 100% !important; padding: 12px 14px !important; border-radius: 12px !important;
-  background: rgba(255,255,255,0.04) !important; color: #f1f5f9 !important;
-  border: 1px solid rgba(0,229,255,0.2) !important;
+
+#profileCard .rk-zv-title { color: #ffe066; font-weight: 900; font-size: 13.5px; }
+#profileCard .rk-zv-sub { color: #e2c777; font-size: 11px; }
+#profileCard .rk-zv-arrow { color: #ffd700; font-weight: 800; font-size: 12px; white-space: nowrap; }
+
+#profileCard .rk-menu-list {
+  display: grid;
+  gap: 8px;
+  border-top: none;
 }
-.rk-logout-btn {
-  width: 100% !important; padding: 11px !important; border-radius: 12px !important;
-  background: rgba(255,255,255,0.05) !important; color: #e2e8f0 !important;
-  border: 1px solid rgba(255,255,255,0.16) !important;
+
+#profileCard .rk-menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(0, 229, 255, 0.22);
+  color: #f1f5f9;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
 }
-.rk-zona-vip {
-  display: flex !important; align-items: center !important; justify-content: space-between !important;
-  padding: 13px 14px !important; border-radius: 14px !important;
-  background: linear-gradient(120deg, #1b1404, #2d2006, #1a1203) !important;
-  border: 1px solid rgba(255,204,51,0.6) !important;
+
+#profileCard .rk-menu-pill {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 165, 0, 0.18);
+  color: #ffb74d;
+  border: 1px solid rgba(255, 165, 0, 0.35);
+}
+
+#profileCard .rk-logout-btn {
+  width: 100%;
+  padding: 11px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
 }
   
     
