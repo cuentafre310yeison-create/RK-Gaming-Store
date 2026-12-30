@@ -2915,6 +2915,21 @@ function aceptarYCerrarTerminosRK() {
   </div>
 </div>
   
+<script>
+window.abrirModalZonaVip = function () {
+  const m = document.getElementById("modalZonaVipRK");
+  if (!m) return;
+  m.classList.add("show");
+  m.style.display = "grid";
+};
+window.cerrarModalZonaVip = function () {
+  const m = document.getElementById("modalZonaVipRK");
+  if (!m) return;
+  m.classList.remove("show");
+  m.style.display = "none";
+};
+</script>
+  
 </body>
 </html>
   
