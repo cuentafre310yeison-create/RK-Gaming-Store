@@ -1475,7 +1475,41 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
         }
                                       
+function renderVipPerfilRK(gastoRaw) {
+  const gasto = Math.max(0, Number(gastoRaw || 0));
+  const META_PLATA = 100;
+  const META_ORO = 300;
 
+  const badge = document.getElementById("vipBadge");
+  const nivelTxt = document.getElementById("vipNivelText");
+  const gastoTxt = document.getElementById("vipGastoText");
+  const dctoTxt = document.getElementById("vipDctoText");
+  const metaTxt = document.getElementById("vipMetaText");
+  const fill = document.getElementById("vipProgressFill");
+
+  let nivel = "Bronce", dcto = 0, pct = 0, metaMsg = "";
+
+  if (gasto >= META_ORO) {
+    nivel = "Oro VIP"; dcto = 2; pct = 100;
+    metaMsg = "¡Máximo nivel desbloqueado! Tienes 2% de descuento.";
+  } else if (gasto >= META_PLATA) {
+    nivel = "Plata"; dcto = 1;
+    pct = Math.min(100, ((gasto - META_PLATA) / (META_ORO - META_PLATA)) * 100);
+    metaMsg = `Te faltan S/ ${(META_ORO - gasto).toFixed(2)} para Oro VIP (2% dcto).`;
+  } else {
+    nivel = "Bronce"; dcto = 0;
+    pct = Math.min(100, (gasto / META_PLATA) * 100);
+    metaMsg = `Te faltan S/ ${(META_PLATA - gasto).toFixed(2)} para Plata (1% dcto).`;
+  }
+
+  if (badge) badge.textContent = `Rango ${nivel} RK`;
+  if (nivelTxt) nivelTxt.textContent = `Nivel ${nivel} (${dcto}% dcto)`;
+  if (gastoTxt) gastoTxt.textContent = `S/ ${gasto.toFixed(2)}`;
+  if (dctoTxt) dctoTxt.textContent = `${dcto}%`;
+  if (metaTxt) metaTxt.textContent = metaMsg;
+  if (fill) fill.style.width = `${pct.toFixed(1)}%`;
+}
+                                      
 function updateUIUser() {
   const sub = document.getElementById("headerUserSub");
   const saldoEl = document.getElementById("headerSaldo");
