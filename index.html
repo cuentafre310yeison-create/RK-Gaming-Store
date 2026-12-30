@@ -1175,18 +1175,59 @@
         <div id="authAlert" class="alert hidden"></div>
       </div>
 
-      <div class="card hidden" id="profileCard">
-        <div class="sec-title">
-          <span>👤 Mi Perfil RK</span>
-          <button class="btn-err" style="padding:5px 10px; border-radius:8px; font-size:11px;" onclick="cerrarSesion()">Cerrar sesión</button>
-        </div>
-        <div style="background:var(--surface-2); padding:12px; border-radius:12px; display:grid; gap:6px; font-size:13px;">
-          <div><strong>Usuario:</strong> <span id="profName">-</span></div>
-          <div><strong>Saldo disponible:</strong> <span id="profSaldo" style="color:var(--gold-2); font-weight:900;">S/ 0.00</span></div>
-          <div><strong>Diamantes acumulados:</strong> <span id="profDias" style="color:#38bdf8; font-weight:800;">0 💎</span></div>
-        </div>
-        <button class="btn btn-gold" onclick="goView('recargar')">+ Recargar Saldo ahora</button>
+      <div class="card hidden rk-profile-cyber" id="profileCard">
+  <!-- 1. Identidad + Avatar -->
+  <div class="rk-prof-head">
+    <div class="rk-prof-id">
+      <div class="rk-avatar" id="rkAvatar">RK</div>
+      <div style="min-width:0;">
+        <div class="rk-prof-name" id="profName">-</div>
+        <span class="rk-prof-badge" id="vipBadge">Cliente RK</span>
       </div>
+    </div>
+    <button type="button" class="btn-err" style="padding:6px 10px; border-radius:10px; font-size:12px;" onclick="cerrarSesion()">Salir</button>
+  </div>
+
+  <!-- 2. Billetera RK -->
+  <div class="rk-wallet-box">
+    <div>
+      <div class="rk-wallet-lbl">Billetera RK</div>
+      <div class="rk-wallet-val" id="profSaldo">S/ 0.00</div>
+    </div>
+    <button type="button" class="btn btn-gold" style="padding:10px 14px; font-size:13px;" onclick="goView('recargar')">+ Recargar</button>
+  </div>
+
+  <!-- 3. Tarjeta VIP interactiva -->
+  <div class="rk-vip-card">
+    <div class="rk-vip-top">
+      <span id="vipNivelText" style="color:#ffd700;">Nivel Bronce (0% dcto)</span>
+      <span id="vipGastoText" style="color:#00e5ff;">S/ 0.00</span>
+    </div>
+    <div class="rk-vip-bar">
+      <div class="rk-vip-fill" id="vipProgressFill"></div>
+    </div>
+    <div id="vipMetaText" style="font-size:11px; color:#cbd5e1;">Te faltan S/ 100.00 para Plata (1% dcto).</div>
+  </div>
+
+  <!-- 4. Estadísticas -->
+  <div class="rk-stats-grid">
+    <div class="rk-stat">
+      <div class="rk-stat-lbl">Diamantes acumulados</div>
+      <div class="rk-stat-val" id="profDias">0 💎</div>
+    </div>
+    <div class="rk-stat">
+      <div class="rk-stat-lbl">Descuento actual</div>
+      <div class="rk-stat-val" id="vipDctoText" style="color:#00e5ff;">0%</div>
+    </div>
+  </div>
+
+  <!-- 5. Menú rápido -->
+  <div class="rk-quick-menu">
+    <button type="button" class="btn btn-dark" onclick="goView('compras')">📦 Mis Compras</button>
+    <button type="button" class="btn btn-dark" onclick="goView('tienda')">🛒 Ir a la Tienda</button>
+  </div>
+      </div>
+      
 
       <div class="card hidden" id="adminOnlyCard" style="border-color:var(--gold);">
         <div class="sec-title">
