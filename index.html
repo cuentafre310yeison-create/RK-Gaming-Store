@@ -1430,57 +1430,101 @@
       </div>
 
       <div class="card hidden rk-profile-cyber" id="profileCard">
-  <!-- 1. Identidad + Avatar -->
+  <!--<div class="card hidden rk-profile-cyber" id="profileCard">
+  <!-- 1. Encabezado -->
   <div class="rk-prof-head">
     <div class="rk-prof-id">
-      <div class="rk-avatar" id="rkAvatar">RK</div>
+      <div class="rk-avatar-ring">
+        <div class="rk-avatar" id="rkAvatar">RK</div>
+      </div>
       <div style="min-width:0;">
-        <div class="rk-prof-name" id="profName">-</div>
-        <span class="rk-prof-badge" id="vipBadge">Cliente RK</span>
+        <div class="rk-prof-name-row">
+          <div class="rk-prof-name" id="profName">-</div>
+          <span class="rk-prof-badge" id="vipBadge">Cliente</span>
+        </div>
+        <div class="rk-id-copy" onclick="copiarUsuarioRK()">
+          <span>Copiar usuario</span> 📋
+        </div>
       </div>
     </div>
-    <button type="button" class="btn-err" style="padding:6px 10px; border-radius:10px; font-size:12px;" onclick="cerrarSesion()">Salir</button>
+    <div class="rk-shield-badge" id="vipShieldIcon">🛡️</div>
   </div>
 
-  <!-- 2. Billetera RK -->
-  <div class="rk-wallet-box">
+  <!-- 2. Balance -->
+  <div class="rk-balance-bar">
     <div>
-      <div class="rk-wallet-lbl">Billetera RK</div>
+      <div class="rk-wallet-lbl">Balance RK</div>
       <div class="rk-wallet-val" id="profSaldo">S/ 0.00</div>
     </div>
     <button type="button" class="btn btn-gold" style="padding:10px 14px; font-size:13px;" onclick="goView('recargar')">+ Recargar</button>
   </div>
 
-  <!-- 3. Tarjeta VIP interactiva -->
+  <!-- 3. Nivel VIP -->
   <div class="rk-vip-card">
     <div class="rk-vip-top">
-      <span id="vipNivelText" style="color:#ffd700;">Nivel Bronce (0% dcto)</span>
+      <span id="vipNivelText" style="color:#ffd700;">TU NIVEL: Bronce (0% OFF)</span>
       <span id="vipGastoText" style="color:#00e5ff;">S/ 0.00</span>
     </div>
     <div class="rk-vip-bar">
       <div class="rk-vip-fill" id="vipProgressFill"></div>
     </div>
-    <div id="vipMetaText" style="font-size:11px; color:#cbd5e1;">Te faltan S/ 100.00 para Plata (1% dcto).</div>
-  </div>
-
-  <!-- 4. Estadísticas -->
-  <div class="rk-stats-grid">
-    <div class="rk-stat">
-      <div class="rk-stat-lbl">Diamantes acumulados</div>
-      <div class="rk-stat-val" id="profDias">0 💎</div>
-    </div>
-    <div class="rk-stat">
-      <div class="rk-stat-lbl">Descuento actual</div>
-      <div class="rk-stat-val" id="vipDctoText" style="color:#00e5ff;">0%</div>
+    <div class="rk-vip-meta">
+      <span id="vipMetaText">Faltan S/ 150.00 para RK Plata (1% OFF)</span>
+      <span id="vipDctoText" style="color:#00e5ff; font-weight:800;">0%</span>
     </div>
   </div>
 
-  <!-- 5. Menú rápido -->
-  <div class="rk-quick-menu">
-    <button type="button" class="btn btn-dark" onclick="goView('compras')">📦 Mis Compras</button>
-    <button type="button" class="btn btn-dark" onclick="goView('tienda')">🛒 Ir a la Tienda</button>
-  </div>
+  <!-- 4. Banner Dorado ZONA VIP RK -->
+  <div class="rk-zona-vip" onclick="abrirModalZonaVip()">
+    <div style="display:flex; align-items:center; gap:11px; min-width:0;">
+      <div class="rk-zv-icon">👑</div>
+      <div style="min-width:0;">
+        <div class="rk-zv-title">ZONA VIP RK</div>
+        <div class="rk-zv-sub">Pases · Fragmentos · Membresías</div>
       </div>
+    </div>
+    <div class="rk-zv-arrow">Ver precios →</div>
+  </div>
+
+  <!-- 5. Menú limpio -->
+  <div class="rk-menu-list">
+    <button type="button" class="rk-menu-row" onclick="goView('compras')">
+      <span>🛍️ Mis compras</span>
+      <span id="profDias" style="color:#ffd700; font-size:12px; font-weight:800;">0 💎</span>
+    </button>
+    <button type="button" class="rk-menu-row" onclick="goView('recargar')">
+      <span>💳 Recargar / Transacciones</span>
+      <span style="color:#64748b;">›</span>
+    </button>
+    <button type="button" class="rk-menu-row" onclick="abrirModalZonaVip()">
+      <span>🏆 Niveles RK</span>
+      <span class="rk-menu-pill">PRÓXIMAMENTE</span>
+    </button>
+    <button type="button" class="rk-menu-row" onclick="goView('tienda')">
+      <span>🛒 Ir a la Tienda</span>
+      <span style="color:#64748b;">›</span>
+    </button>
+  </div>
+
+  <button type="button" class="rk-logout-btn" onclick="cerrarSesion()">↪ Finalizar la sesión</button>
+</div>
+
+<!-- Modal ZONA VIP RK (Fuera de servicio) -->
+<div class="rk-modal-overlay" id="modalZonaVipRK" onclick="if(event.target===this) cerrarModalZonaVip()">
+  <div class="rk-modal-gold">
+    <div style="font-size:38px;">👑</div>
+    <div style="font-size:17px; font-weight:900; color:#ffe066;">ZONA VIP RK</div>
+    <div style="font-size:13px; color:#f1f5f9; font-weight:700;">Actualmente fuera de servicio</div>
+    <div style="font-size:12px; color:#cbd5e1; line-height:1.45;">
+      Estamos preparando los precios exclusivos VIP. Muy pronto estará disponible.
+    </div>
+    <button type="button" class="btn btn-gold" style="width:100%; margin-top:6px;" onclick="cerrarModalZonaVip()">Entendido</button>
+  </div>
+</div>
+
+<!-- Toast de copiado -->
+<div class="rk-toast" id="rkToast">¡Usuario copiado!</div>
+      
       
 
       <div class="card hidden" id="adminOnlyCard" style="border-color:var(--gold);">
