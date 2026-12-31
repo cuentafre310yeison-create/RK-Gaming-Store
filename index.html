@@ -1198,7 +1198,82 @@
   cursor: pointer;
 }
   
-    
+ /* ===== ESTÉTICA FINAL MI CUENTA + MODAL VIP (RK) ===== */
+#profileCard .rk-zona-vip {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 13px 14px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(125deg, #1d1504 0%, #332305 55%, #191102 100%) !important;
+  border: 1px solid rgba(255, 212, 71, 0.72) !important;
+  box-shadow: 0 6px 22px rgba(255, 196, 0, 0.16) !important;
+  margin-bottom: 10px !important;
+}
+
+#profileCard .rk-menu-list {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 8px !important;
+  border-top: none !important;
+}
+
+#profileCard .rk-menu-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  min-height: 46px !important;
+  padding: 12px 14px !important;
+  border-radius: 12px !important;
+  background: rgba(12, 24, 38, 0.92) !important;
+  border: 1px solid rgba(0, 229, 255, 0.28) !important;
+  color: #f1f5f9 !important;
+  text-decoration: none !important;
+}
+
+#profileCard .rk-logout-btn {
+  display: block !important;
+  width: 100% !important;
+  margin-top: 10px !important;
+  padding: 12px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #e2e8f0 !important;
+  font-weight: 700 !important;
+}
+
+#modalZonaVipRK {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  place-items: center !important;
+  padding: 20px !important;
+  background: rgba(2, 6, 14, 0.86) !important;
+  backdrop-filter: blur(5px) !important;
+}
+
+#modalZonaVipRK:not(.show) {
+  display: none !important;
+}
+
+#modalZonaVipRK.show {
+  display: grid !important;
+}
+
+#modalZonaVipRK .rk-modal-gold {
+  width: 100% !important;
+  max-width: 350px !important;
+  padding: 22px 18px !important;
+  border-radius: 18px !important;
+  background: linear-gradient(160deg, #1d1504 0%, #0d0b05 100%) !important;
+  border: 1px solid rgba(255, 212, 71, 0.72) !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65) !important;
+  text-align: center !important;
+  }
+  
   </style>
 </head>
 <body>
