@@ -1123,17 +1123,21 @@
 }
 
 .rk-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-/* ===== CSS FINAL MI CUENTA RK (PRIORIDAD ALTA) ===== */
+
+/* ===== RK GAMING STORE: MI CUENTA + MODAL VIP (LIMPIO) ===== */
 #profileCard.rk-profile-cyber {
-  background:
-    radial-gradient(circle at 88% 0%, rgba(0, 229, 255, 0.16), transparent 45%),
-    radial-gradient(circle at 12% 100%, rgba(255, 215, 0, 0.10), transparent 50%),
-    linear-gradient(165deg, #071320 0%, #09101a 55%, #060911 100%);
-  border: 1px solid rgba(0, 229, 255, 0.35);
-  border-radius: 20px;
-  padding: 16px;
+  position: relative;
+  overflow: hidden;
   display: grid;
   gap: 14px;
+  padding: 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  background:
+    radial-gradient(circle at 88% 0%, rgba(0, 229, 255, 0.16), transparent 45%),
+    radial-gradient(circle at 12% 100%, rgba(255, 215, 0, 0.12), transparent 45%),
+    linear-gradient(165deg, #071320 0%, #09101a 55%, #060911 100%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
 }
 
 #profileCard .rk-zona-vip {
@@ -1143,18 +1147,15 @@
   gap: 12px;
   padding: 13px 14px;
   border-radius: 14px;
-  background: linear-gradient(120deg, #1b1404 0%, #2d2006 50%, #1a1203 100%);
-  border: 1px solid rgba(255, 204, 51, 0.6);
-  box-shadow: 0 0 20px rgba(255, 196, 0, 0.16);
+  background: linear-gradient(125deg, #1d1504 0%, #332305 55%, #191102 100%);
+  border: 1px solid rgba(255, 212, 71, 0.72);
+  box-shadow: 0 6px 22px rgba(255, 196, 0, 0.16);
   cursor: pointer;
 }
 
-#profileCard .rk-zv-title { color: #ffe066; font-weight: 900; font-size: 13.5px; }
-#profileCard .rk-zv-sub { color: #e2c777; font-size: 11px; }
-#profileCard .rk-zv-arrow { color: #ffd700; font-weight: 800; font-size: 12px; white-space: nowrap; }
-
 #profileCard .rk-menu-list {
   display: grid;
+  grid-template-columns: 1fr;
   gap: 8px;
   border-top: none;
 }
@@ -1165,114 +1166,62 @@
   justify-content: space-between;
   gap: 10px;
   width: 100%;
-  padding: 13px 14px;
+  min-height: 46px;
+  padding: 12px 14px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(0, 229, 255, 0.22);
+  background: rgba(12, 24, 38, 0.92);
+  border: 1px solid rgba(0, 229, 255, 0.28);
   color: #f1f5f9;
   font-size: 13.5px;
   font-weight: 600;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
 }
 
-#profileCard .rk-menu-pill {
-  font-size: 10px;
-  font-weight: 800;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(255, 165, 0, 0.18);
-  color: #ffb74d;
-  border: 1px solid rgba(255, 165, 0, 0.35);
-}
-
 #profileCard .rk-logout-btn {
+  display: block;
   width: 100%;
-  padding: 11px;
+  margin-top: 10px;
+  padding: 12px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: #e2e8f0;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
 }
-  
- /* ===== ESTÉTICA FINAL MI CUENTA + MODAL VIP (RK) ===== */
-#profileCard .rk-zona-vip {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 12px !important;
-  padding: 13px 14px !important;
-  border-radius: 14px !important;
-  background: linear-gradient(125deg, #1d1504 0%, #332305 55%, #191102 100%) !important;
-  border: 1px solid rgba(255, 212, 71, 0.72) !important;
-  box-shadow: 0 6px 22px rgba(255, 196, 0, 0.16) !important;
-  margin-bottom: 10px !important;
-}
 
-#profileCard .rk-menu-list {
-  display: grid !important;
-  grid-template-columns: 1fr !important;
-  gap: 8px !important;
-  border-top: none !important;
-}
-
-#profileCard .rk-menu-row {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  width: 100% !important;
-  min-height: 46px !important;
-  padding: 12px 14px !important;
-  border-radius: 12px !important;
-  background: rgba(12, 24, 38, 0.92) !important;
-  border: 1px solid rgba(0, 229, 255, 0.28) !important;
-  color: #f1f5f9 !important;
-  text-decoration: none !important;
-}
-
-#profileCard .rk-logout-btn {
-  display: block !important;
-  width: 100% !important;
-  margin-top: 10px !important;
-  padding: 12px !important;
-  border-radius: 12px !important;
-  background: rgba(255, 255, 255, 0.06) !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
-  color: #e2e8f0 !important;
-  font-weight: 700 !important;
-}
-
+/* Modal ZONA VIP RK: siempre fuera del flujo y centrado */
 #modalZonaVipRK {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 99999 !important;
-  place-items: center !important;
-  padding: 20px !important;
-  background: rgba(2, 6, 14, 0.86) !important;
-  backdrop-filter: blur(5px) !important;
-}
-
-#modalZonaVipRK:not(.show) {
-  display: none !important;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: none;
+  place-items: center;
+  padding: 20px;
+  background: rgba(2, 6, 14, 0.86);
+  backdrop-filter: blur(5px);
 }
 
 #modalZonaVipRK.show {
-  display: grid !important;
+  display: grid;
 }
 
 #modalZonaVipRK .rk-modal-gold {
-  width: 100% !important;
-  max-width: 350px !important;
-  padding: 22px 18px !important;
-  border-radius: 18px !important;
-  background: linear-gradient(160deg, #1d1504 0%, #0d0b05 100%) !important;
-  border: 1px solid rgba(255, 212, 71, 0.72) !important;
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65) !important;
-  text-align: center !important;
-  }
+  width: 100%;
+  max-width: 350px;
+  padding: 22px 18px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #1d1504 0%, #0d0b05 100%);
+  border: 1px solid rgba(255, 212, 71, 0.72);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+  display: grid;
+  gap: 10px;
+  text-align: center;
+}
+  
   
   </style>
 </head>
@@ -3001,9 +2950,10 @@ window.cerrarModalZonaVip = function () {
   const m = document.getElementById("modalZonaVipRK");
   if (!m) return;
   m.classList.remove("show");
-  m.style.display = "none";
+  m.style.display = "";
 };
 </script>
+  
   
 </body>
 </html>
