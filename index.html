@@ -2469,35 +2469,31 @@ function ocultarCorreoTop(valor) {
           body: JSON.stringify({ estado: nuevoEstado })
         });
 
-        if (nuevoEstado === "aprobada" && monto > 0) {
-          const pRes = await fetch(
-            `${SUPABASE_URL}/rest/v1/perfiles?id=eq.${encodeURIComponent(perfilId)}&select=saldo,diamantes`,
-            { headers: sbHeaders }
-          );
-          const pRows = await pRes.json();
-          const perfilActual = Array.isArray(pRows) && pRows[0] ? pRows[0] : {};
+      if (nuevoEstado === "aprobada" && monto > 0) {
+        const pRes = await fetch(
+          `${SUPABASE_URL}/rest/v1/perfiles?id=eq.${encodeURIComponent(perfilId)}&select=saldo`,
+          { headers: sbHeaders }
+        );
+        const pRows = await pRes.json();
+        const perfilActual = Array.isArray(pRows) && pRows[0] ? pRows[0] : {};
 
-          const saldoPrev = Number(perfilActual.saldo || 0);
-          const saldoFinal = Number((saldoPrev + Number(monto)).toFixed(2));
+        const saldoPrev = Number(perfilActual.saldo || 0);
+        const saldoFinal = Number((saldoPrev + Number(monto)).toFixed(2));
 
-          const diasPrev = Number(perfilActual.diamantes || 0);
-          const diasSumados = calcularDiamantesPorMonto(monto);
-          const diasFinal = diasPrev + diasSumados;
+        await fetch(`${SUPABASE_URL}/rest/v1/perfiles?id=eq.${encodeURIComponent(perfilId)}`, {
+          method: "PATCH",
+          headers: sbHeaders,
+          body: JSON.stringify({
+            saldo: saldoFinal
+          })
+        });
 
-          await fetch(`${SUPABASE_URL}/rest/v1/perfiles?id=eq.${encodeURIComponent(perfilId)}`, {
-            method: "PATCH",
-            headers: sbHeaders,
-            body: JSON.stringify({
-              saldo: saldoFinal,
-              diamantes: diasFinal
-            })
-          });
-
-          if (currentUser && currentUser.id === perfilId) {
-            currentUser.saldo = saldoFinal;
-            currentUser.diamantes = diasFinal;
-            updateUIUser();
-          }
+        if (currentUser && currentUser.id === perfilId) {
+          currentUser.saldo = saldoFinal;
+          updateUIUser();
+        }
+      }
+        
 
           await renderTop3YProgreso();
         }
