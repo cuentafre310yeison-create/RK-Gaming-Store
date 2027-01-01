@@ -817,10 +817,6 @@
 .rk-wallet-lbl { font-size: 11px; color: #9adbe8; text-transform: uppercase; letter-spacing: .5px; }
 .rk-wallet-val { font-size: 24px; font-weight: 900; color: #00e5ff; line-height: 1.1; }
 
-.rk-vip-card {
-  background: rgba(4, 12, 22, 0.85);
-  border: 1px solid rgba(255, 215, 0, 0.3);
-  border-radius: 14px;
 /* ===== PERFIL CIAN CYBER + ZONA VIP RK (FINAL) ===== */
 .rk-profile-cyber {
   position: relative;
@@ -1125,110 +1121,6 @@
 .rk-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 
-  text-align: left;
-  /* ===== RK GAMING STORE: MI CUENTA + MODAL VIP (FINAL CELULAR) ===== */
-#profileCard.rk-profile-cyber,
-#profileCard {
-  position: relative !important;
-  overflow: hidden !important;
-  display: grid !important;
-  gap: 14px !important;
-  padding: 16px !important;
-  border-radius: 20px !important;
-  border: 1px solid rgba(0, 229, 255, 0.35) !important;
-  background:
-    radial-gradient(circle at 88% 0%, rgba(0, 229, 255, 0.16), transparent 45%),
-    radial-gradient(circle at 12% 100%, rgba(255, 215, 0, 0.12), transparent 45%),
-    linear-gradient(165deg, #071320 0%, #09101a 55%, #060911 100%) !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55) !important;
-}
-
-#profileCard .rk-zona-vip {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 12px !important;
-  padding: 13px 14px !important;
-  border-radius: 14px !important;
-  background: linear-gradient(125deg, #1d1504 0%, #332305 55%, #191102 100%) !important;
-  border: 1px solid rgba(255, 212, 71, 0.72) !important;
-  box-shadow: 0 6px 22px rgba(255, 196, 0, 0.16) !important;
-  cursor: pointer !important;
-}
-
-#profileCard .rk-menu-list {
-  display: grid !important;
-  grid-template-columns: 1fr !important;
-  gap: 8px !important;
-  border-top: none !important;
-}
-
-#profileCard .rk-menu-row {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 10px !important;
-  width: 100% !important;
-  min-height: 46px !important;
-  padding: 12px 14px !important;
-  border-radius: 12px !important;
-  background: rgba(12, 24, 38, 0.92) !important;
-  border: 1px solid rgba(0, 229, 255, 0.28) !important;
-  color: #f1f5f9 !important;
-  font-size: 13.5px !important;
-  font-weight: 600 !important;
-  text-align: left !important;
-  text-decoration: none !important;
-  cursor: pointer !important;
-}
-
-#profileCard .rk-logout-btn {
-  display: block !important;
-  width: 100% !important;
-  margin-top: 10px !important;
-  padding: 12px !important;
-  border-radius: 12px !important;
-  background: rgba(255, 255, 255, 0.06) !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
-  color: #e2e8f0 !important;
-  font-size: 13px !important;
-  font-weight: 700 !important;
-  cursor: pointer !important;
-}
-
-/* Modal ZONA VIP RK: siempre fuera del flujo y centrado */
-#modalZonaVipRK {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 99999 !important;
-  place-items: center !important;
-  padding: 20px !important;
-  background: rgba(2, 6, 14, 0.86) !important;
-  backdrop-filter: blur(5px) !important;
-}
-
-#modalZonaVipRK:not(.show) {
-  display: none !important;
-}
-
-#modalZonaVipRK.show {
-  display: grid !important;
-}
-
-#modalZonaVipRK .rk-modal-gold {
-  width: 100% !important;
-  max-width: 350px !important;
-  padding: 22px 18px !important;
-  border-radius: 18px !important;
-  background: linear-gradient(160deg, #1d1504 0%, #0d0b05 100%) !important;
-  border: 1px solid rgba(255, 212, 71, 0.72) !important;
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65) !important;
-  display: grid !important;
-  gap: 10px !important;
-  text-align: center !important;
-}
-  .rk-logout-btn { border: 3px solid red !important; }
-  
   </style>
 </head>
 <body>
@@ -1513,7 +1405,7 @@
       </div>
     </section>
 
-    <section id="viewCuenta" class="hidden"
+    <section id="viewCuenta" class="hidden">
       <div class="card" id="authCard">
         <div class="row">
           <button class="btn btn-gold" style="flex:1;" id="btnModeLogin" onclick="setAuthMode('login')">Iniciar Sesión</button>
@@ -1534,7 +1426,6 @@
       </div>
 
       <div class="card hidden rk-profile-cyber" id="profileCard">
-  <!--<div class="card hidden rk-profile-cyber" id="profileCard">
   <!-- 1. Encabezado -->
   <div class="rk-prof-head">
     <div class="rk-prof-id">
@@ -1625,7 +1516,7 @@
       
   
 <!-- Toast de copiado -->
-<div class="rk-toast" id="rkToast" style="display:none;">¡Usuario copiado!</div>
+<div class="rk-toast" id="rkToast">¡Usuario copiado!</div>
   
       
       
@@ -2942,20 +2833,6 @@ function aceptarYCerrarTerminosRK() {
   </div>
 </div>
   
-<script>
-window.abrirModalZonaVip = function () {
-  const m = document.getElementById("modalZonaVipRK");
-  if (!m) return;
-  m.classList.add("show");
-  m.style.display = "grid";
-};
-window.cerrarModalZonaVip = function () {
-  const m = document.getElementById("modalZonaVipRK");
-  if (!m) return;
-  m.classList.remove("show");
-  m.style.display = "";
-};
-</script>
   
   
 </body>
