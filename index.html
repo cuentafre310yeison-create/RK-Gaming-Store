@@ -2030,7 +2030,8 @@ if (adminCard) {
             ${p.badge ? `<span class="pkg-badge">${p.badge}</span>` : ""}
             <div class="pkg-title">${p.title}</div>
             <div class="pkg-bonus">${sinStockPkg ? "Agotado temporalmente" : p.bonus}</div>
-            <div class="pkg-price">S/ ${p.price.toFixed(2)} <span class="pkg-old">S/ ${p.old.toFixed(2)}</span></div>
+            <div class="pkg-price">S/ ${Number(p.price).toFixed(2)} ${p.oldPrice && p.oldPrice > p.price ? `<span class="pkg-old">S/ ${Number(p.oldPrice).toFixed(2)}</span>` : ""}</div>
+            
           </div>
         `;
       }).join("");
