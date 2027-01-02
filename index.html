@@ -2170,7 +2170,8 @@ if (adminCard) {
             perfil_id: currentUser.id,
             juego: juegoActivo === "bs" ? "Blood Strike" : "Free Fire",
             
-            region: "LATAM",
+            region: juegoActivo === "bs" ? "GLOBAL" : "LATAM",
+            
             paquete_nombre: selectedPkg.title,
             monto_cobrado: Number(selectedPkg.price),
             product_id: selectedPkg.product_id,
