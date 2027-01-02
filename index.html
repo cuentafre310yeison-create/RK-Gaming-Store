@@ -2019,8 +2019,11 @@ if (adminCard) {
 
     function renderPackages() {
       const grid = document.getElementById("packagesGrid");
-      grid.innerHTML = PAQUETES_FF.map(p => {
-        const sinStockPkg = creditoCentralUsd < p.costUsd;
+        const esBS = (typeof juegoActivo !== "undefined" && juegoActivo === "bs");
+  const listaPaquetes = esBS ? PAQUETES_BS : PAQUETES_FF;
+  grid.innerHTML = listaPaquetes.map(p => {
+    const sinStockPkg = !esBS && (creditoCentralUsd < p.costUsd);
+    
         return `
           <div class="pkg-card ${selectedPkg.id === p.id ? "active" : ""} ${sinStockPkg ? "out-stock" : ""}" onclick="selectPkg('${p.id}')">
             ${p.badge ? `<span class="pkg-badge">${p.badge}</span>` : ""}
@@ -2033,8 +2036,12 @@ if (adminCard) {
     }
 
     function selectPkg(id) {
-      selectedPkg = PAQUETES_FF.find(p => p.id === id) || PAQUETES_FF[0];
-      actualizarEstadoStockUI();
+        const esBS = (typeof juegoActivo !== "undefined" && juegoActivo === "bs");
+  const catalogo = esBS ? PAQUETES_BS : PAQUETES_FF;
+  selectedPkg = catalogo.find(p => p.id === id) || catalogo[0];
+  if (typeof actualizarEstadoStockUI === "function") actualizarEstadoStockUI();
+  renderPackages();
+      
     }
 
     function renderRecentIds() {
