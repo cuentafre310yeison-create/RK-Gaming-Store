@@ -2148,7 +2148,8 @@ if (adminCard) {
     }
 
         async function ejecutarCompra() {
-      if (creditoCentralUsd < selectedPkg.costUsd) {
+      if (juegoActivo !== "bs" && creditoCentralUsd < selectedPkg.costUsd) {
+        
         cerrarModalCompra();
         actualizarEstadoStockUI();
         showAlert("buyAlert", "al-err", "⛔ Stock agotado antes de completar la compra.");
@@ -2165,7 +2166,8 @@ if (adminCard) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             perfil_id: currentUser.id,
-            juego: "Free Fire",
+            juego: juegoActivo === "bs" ? "Blood Strike" : "Free Fire",
+            
             region: "LATAM",
             paquete_nombre: selectedPkg.title,
             monto_cobrado: Number(selectedPkg.price),
@@ -2186,25 +2188,33 @@ if (adminCard) {
         const nuevoSaldo = Number(data.nuevo_saldo);
         const nuevosDiamantes = Number(currentUser.diamantes || 0) + Number(selectedPkg.diamonds || 0);
 
-        creditoCentralUsd = Number(Math.max(0, creditoCentralUsd - Number(selectedPkg.costUsd || 0)).toFixed(4));
-        actualizarEstadoStockUI();
+        if (juegoActivo !== "bs") {
+  creditoCentralUsd = Number(Math.max(0, creditoCentralUsd - Number(selectedPkg.costUsd || 0)).toFixed(4));
+  actualizarEstadoStockUI();
+        }
+        
 
         currentUser.saldo = nuevoSaldo;
         currentUser.diamantes = nuevosDiamantes;
-        const gastoPrev = Number(currentUser.gasto_acumulado || 0);
-const nuevoGasto = Number((gastoPrev + Number(selectedPkg.price || 0)).toFixed(2));
-currentUser.gasto_acumulado = nuevoGasto;
+        if (juegoActivo !== "bs") {
+  const gastoPrev = Number(currentUser.gasto_acumulado || 0);
+  const nuevoGasto = Number((gastoPrev + Number(selectedPkg.price || 0)).toFixed(2));
+  currentUser.gasto_acumulado = nuevoGasto;
 
-fetch(`${SUPABASE_URL}/rest/v1/perfiles?id=eq.${encodeURIComponent(currentUser.id)}`, {
-  method: "PATCH",
-  headers: sbHeaders,
-  body: JSON.stringify({ gasto_acumulado: nuevoGasto })
-}).catch(() => {});
+  fetch(`${SUPABASE_URL}/rest/v1/perfiles?id=eq.${encodeURIComponent(currentUser.id)}`, {
+    method: "PATCH",
+    headers: sbHeaders,
+    body: JSON.stringify({ gasto_acumulado: nuevoGasto })
+  }).catch(() => {});
+        }
+        
+  
         
         updateUIUser();
 
         localOrders.unshift({
-          tipo: "Recarga Free Fire",
+          tipo: juegoActivo === "bs" ? "Recarga Blood Strike" : "Recarga Free Fire",
+          
           detalle: `${selectedPkg.title} → ID ${pid} (${verifiedNick || "LATAM"})`,
           monto: `- S/ ${Number(selectedPkg.price).toFixed(2)}`,
           estado: "Completada",
