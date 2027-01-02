@@ -1162,13 +1162,16 @@
       <div class="card">
         <div class="sec-title"><span>1. Elige tu juego</span></div>
         <div class="games-grid">
-          <div class="game-card selected" id="gameFF">
+          <div class="game-card selected" id="gameFF" onclick="cambiarJuego('ff')">
+            
             <span class="tag-ok">LATAM • ACTIVO</span>
             <strong style="font-size:14px;">Free Fire</strong>
             <span style="font-size:11px; color:var(--muted);">Recarga directa por ID</span>
           </div>
-          <div class="game-card locked" onclick="alert('Blood Strike está temporalmente en mantenimiento.')">
-            <span class="tag-lock">EN MANTENIMIENTO</span>
+          <div class="game-card" id="gameBS" onclick="cambiarJuego('bs')">
+            
+            <span class="tag-ok">LATAM · ACTIVO</span>
+            
             <strong style="font-size:14px;">Blood Strike</strong>
             <span style="font-size:11px; color:var(--muted);">Disponible pronto</span>
           </div>
