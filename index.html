@@ -1622,6 +1622,26 @@
   { id: "ff2398", diamonds: 2398, title: "2398 Diamantes", bonus: "2180 + 10% Bono", price: 54.95,  costUsd: 11.8229, old: 60.00,  badge: "",        product_id: "72b92180-b858-41fc-8e9d-bc402c16db80" },
   { id: "ff6160", diamonds: 6160, title: "6160 Diamantes", bonus: "5600 + 10% Bono", price: 134.98, costUsd: 30.0905, old: 150.00, badge: "PRO",     product_id: "e839259e-79e5-474e-b6e8-0c83f876ac6a" }
 ];
+const PAQUETES_BS = [
+  { id: "bs105",  diamonds: 105,  title: "105 Oro",  bonus: "", price: 2.90 },
+  { id: "bs320",  diamonds: 320,  title: "320 Oro",  bonus: "", price: 8.80 },
+  { id: "bs540",  diamonds: 540,  title: "540 Oro",  bonus: "", price: 14.90 },
+  { id: "bs1100", diamonds: 1100, title: "1100 Oro", bonus: "", price: 29.50 },
+  { id: "bs2260", diamonds: 2260, title: "2260 Oro", bonus: "", price: 59.00 },
+  { id: "bs5800", diamonds: 5800, title: "5800 Oro", bonus: "", price: 147.50 }
+];
+
+let juegoActivo = "ff"; // "ff" = Free Fire | "bs" = Blood Strike
+
+function cambiarJuego(juego) {
+  juegoActivo = juego;
+  const ff = document.getElementById("gameFF");
+  const bs = document.getElementById("gameBS");
+  if (ff) ff.classList.toggle("selected", juego === "ff");
+  if (bs) bs.classList.toggle("selected", juego === "bs");
+  selectedPkg = (juego === "bs") ? PAQUETES_BS[0] : PAQUETES_FF[1];
+  if (typeof renderPackages === "function") renderPackages();
+}
                                       
 
     const COSTO_MINIMO_USD = Math.min(...PAQUETES_FF.map(p => p.costUsd));
